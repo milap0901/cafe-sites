@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Split from "@/components/Split";
+import Packages from "@/components/Packages";
 import Marquee from "@/components/Marquee";
 
 export const metadata: Metadata = {
@@ -69,6 +70,8 @@ export default function Services() {
           ))}
         </ol>
       </section>
+
+      <Packages />
 
       <section className="sec alt">
         <div className="wrap">

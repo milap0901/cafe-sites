@@ -6,6 +6,9 @@ export default function Footer() {
     <footer className="foot">
       <div className="wrap">
         <p className="big">Let’s make your café easy to find.</p>
+        <Link className="btn" href="/contact" style={{ marginBottom: 56 }}>
+          Start your project →
+        </Link>
         <div className="fcols">
           <div>
             <p className="tag">CafeSites</p>

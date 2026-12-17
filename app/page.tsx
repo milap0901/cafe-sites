@@ -3,6 +3,7 @@ import Split from "@/components/Split";
 import ScrubText from "@/components/ScrubText";
 import Marquee from "@/components/Marquee";
 import Stickers from "@/components/Stickers";
+import Packages from "@/components/Packages";
 import Badge from "@/components/Badge";
 import ShowcaseCard from "@/components/ShowcaseCard";
 import { projects } from "@/data/projects";
@@ -101,6 +102,8 @@ export default function Home() {
         </div>
         </div>
       </section>
+
+      <Packages />
 
       <section className="sec">
         <div className="wrap">

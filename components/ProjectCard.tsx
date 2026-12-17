@@ -13,7 +13,7 @@ export function Mock({ p }: { p: Project }) {
       </div>
       {p.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={p.image} alt={p.imageAlt ?? `${p.name} website`} />
+        <img loading="lazy" decoding="async" src={p.image} alt={p.imageAlt ?? `${p.name} website`} />
       ) : (
         <div className="mbody">
           <div className="mnav">
