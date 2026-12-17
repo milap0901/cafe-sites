@@ -1,5 +1,5 @@
 "use client";
-import { WHATSAPP_NUMBER } from "@/data/site";
+import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/data/site";
 
 const NEEDS = ["New website", "Refresh my site", "Online menu", "Booking / ordering", "Google & local search"];
 
@@ -62,6 +62,9 @@ export default function ContactForm() {
         <button className="btn" type="submit">
           Send on WhatsApp →
         </button>
+        <p className="legend" style={{ marginTop: 14 }}>
+          No WhatsApp? Email us at <a className="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
       </div>
     </form>
   );
