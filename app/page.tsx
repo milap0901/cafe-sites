@@ -80,6 +80,7 @@ export default function Home() {
       </section>
 
       <section className="hs">
+        <div className="hs-pin">
         <div className="wrap hs-head sec-head" style={{ marginBottom: 48 }}>
           <p className="tag">02 — Selected work</p>
           <h2>Every café looks like <em>itself.</em></h2>
@@ -91,6 +92,7 @@ export default function Home() {
         </div>
         <div className="hs-bar" aria-hidden="true">
           <i />
+        </div>
         </div>
       </section>
 

@@ -178,7 +178,9 @@ p{max-width:62ch}
 .hs-card .info{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:20px;flex-wrap:wrap}
 .hs-card h3{font-size:clamp(1.6rem,2.6vw,2.4rem)}
 .hs-bar{display:none}
-.hs.hs-on{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0;overflow:hidden}
+/* sticky (not GSAP pin): pinning re-parents the section into a spacer div, which crashes React when it unmounts on navigation */
+.hs.hs-on{padding:0}
+.hs.hs-on .hs-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .hs.hs-on .hs-head{margin-bottom:32px}
 .hs.hs-on .hs-track{display:flex;width:max-content;padding-right:var(--gut);will-change:transform}
 .hs.hs-on .hs-card{flex:0 0 min(58vw,760px,calc((100vh - 340px) * 1.5))}

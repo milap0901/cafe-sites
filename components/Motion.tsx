@@ -183,10 +183,16 @@ export default function Motion() {
       mm.add("(min-width: 861px)", () => {
         hs.classList.add("hs-on");
         const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-        const st = { trigger: hs, start: "top top", end: () => "+=" + dist(), invalidateOnRefresh: true };
-        gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { ...st, pin: true, scrub: 1, anticipatePin: 1 } });
+        // section height = sideways distance + one screen, so the sticky inner panel stays put while we scrub
+        const size = () => (hs.style.height = dist() + innerHeight + "px");
+        size();
+        const st = { trigger: hs, start: "top top", end: "bottom bottom", invalidateOnRefresh: true, onRefreshInit: size };
+        gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { ...st, scrub: 1 } });
         gsap.to(".hs-bar i", { scaleX: 1, ease: "none", scrollTrigger: { ...st, scrub: true } });
-        return () => hs.classList.remove("hs-on");
+        return () => {
+          hs.classList.remove("hs-on");
+          hs.style.height = "";
+        };
       });
       off.push(() => mm.revert());
     }
