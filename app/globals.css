@@ -283,11 +283,11 @@ textarea{min-height:120px;resize:vertical}
 }
 @media (max-width:860px){
   .burger{display:block}
-  .js .top nav{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;align-items:flex-start;gap:4px;background:var(--bg);padding:20px var(--pad) 28px;border-bottom:1px solid var(--line);max-height:calc(100dvh - 72px);overflow:auto}
-  .js .top nav.open{display:flex;animation:drop .3s ease}
+  .top nav{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;align-items:flex-start;gap:4px;background:var(--bg);padding:20px var(--pad) 28px;border-bottom:1px solid var(--line);max-height:calc(100dvh - 72px);overflow:auto}
+  .top nav.open{display:flex;animation:drop .3s ease}
   .top nav{flex-wrap:wrap}
-  .js .top nav a:not(.btn){padding:12px 0;font:800 2rem var(--display);letter-spacing:-.04em;border-radius:0}
-  .js .top nav a:not(.btn):hover{background:none;transform:none;color:var(--lime)}
+  .top nav a:not(.btn){padding:12px 0;font:800 2rem var(--display);letter-spacing:-.04em;border-radius:0}
+  .top nav a:not(.btn):hover{background:none;transform:none;color:var(--lime)}
   .sec-head,.hero-foot,.proj,.cols2,.fcols{grid-template-columns:1fr}
   .who{border-left:0;padding-left:0}
   .rows>li{grid-template-columns:50px 1fr}
@@ -301,7 +301,7 @@ textarea{min-height:120px;resize:vertical}
 @media (max-width:600px){
   body{font-size:1rem}
   .top .wrap{height:64px}
-  .js .top nav{top:64px;max-height:calc(100dvh - 64px)}
+  .top nav{top:64px;max-height:calc(100dvh - 64px)}
   .big{max-width:none}
   .proj{gap:24px}
   .mock{border-radius:10px}

@@ -16,6 +16,7 @@ export default function Motion() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
     const off: Array<() => void> = [];
+    document.documentElement.classList.add("js"); // re-assert: a dev hot-reload can reset <html> classes
 
     // every page starts at the top: on route change and on reload (no browser scroll restoration)
     history.scrollRestoration = "manual";
