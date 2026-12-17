@@ -4,6 +4,7 @@ import ScrubText from "@/components/ScrubText";
 import Marquee from "@/components/Marquee";
 import Stickers from "@/components/Stickers";
 import Packages from "@/components/Packages";
+import HeroDevices from "@/components/HeroDevices";
 import Badge from "@/components/Badge";
 import ShowcaseCard from "@/components/ShowcaseCard";
 import { projects } from "@/data/projects";
@@ -34,25 +35,28 @@ export default function Home() {
       <section className="hero">
         <Stickers />
         <div className="wrap">
-          <p className="tag">{TAGLINE}</p>
-          <h1>
-            <Split text="Hungry people search on their phone. *Be the café they find.*" />
-          </h1>
-          <div className="hero-foot">
+          <div className="hero-main">
             <div>
+              <p className="tag">{TAGLINE}</p>
+              <h1>
+                <Split text="Your café deserves more than an *Instagram page.*" />
+              </h1>
               <p className="lede">
-                CafeSites designs and builds websites for cafés, bakeries and coffee roasters.{" "}
+                We build beautiful websites that turn coffee lovers into loyal customers.{" "}
                 <strong>Menu, hours, map and booking</strong>, all easy to find and easy to keep up to date.
               </p>
               <div className="cta">
-                <Link className="btn" href="/contact">
-                  Tell us about your café →
+                <Link className="btn lg" href="/contact">
+                  Build my café website →
                 </Link>
                 <Link className="link" href="/work">
                   See our work <span>→</span>
                 </Link>
               </div>
             </div>
+            <HeroDevices />
+          </div>
+          <div className="hero-foot">
             <div className="who">
               <p className="tag">We build for</p>
               <ul>

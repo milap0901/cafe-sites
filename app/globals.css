@@ -77,6 +77,18 @@ p{max-width:62ch}
 .hero{position:relative;overflow:clip;padding:clamp(56px,9vw,120px) 0 clamp(72px,10vw,130px)}
 .hero .wrap{position:relative;z-index:2}
 .hero .tag{margin-bottom:26px;color:var(--lime)}
+.hero-main{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,5.6rem)}
+.hero .lede{margin-top:24px}
+.btn.lg{padding:20px 38px;font-size:1.15rem;box-shadow:0 14px 40px -12px rgba(212,255,58,.55)}
+.devices{position:relative;padding-bottom:12%}
+.phone{position:absolute;right:-3%;bottom:0;width:30%;aspect-ratio:9/18;border:6px solid #241c16;border-radius:26px;padding:14% 9% 9%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 60px -25px #000;animation:float 6s ease-in-out infinite}
+.phone.m2{background:#e6ecd6;color:#26331d}
+.phone .notch{position:absolute;top:2.5%;left:50%;width:30%;height:2.2%;background:#241c16;border-radius:9px;translate:-50% 0}
+.phone .mnav{font-size:.55rem}
+.phone h4{font-size:clamp(1rem,2vw,1.7rem)}
+.phone .mcta{align-self:flex-start;font-size:.6rem}
+@keyframes float{50%{transform:translateY(-12px)}}
 .hero-foot{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;margin-top:clamp(36px,6vw,72px);align-items:end}
 .hero .cta{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:32px}
 .who{border-left:2px solid var(--line);padding-left:28px}
@@ -268,8 +280,9 @@ textarea{min-height:120px;resize:vertical}
 
 /* ---------- motion ---------- */
 @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.hero .tag,.hero-foot,.page-head>.wrap>.tag,.page-head>.wrap>.lede{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hero .tag,.devices,.hero-foot,.page-head>.wrap>.tag,.page-head>.wrap>.lede{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
 .hero-foot{animation-delay:.6s}
+.devices{animation-delay:.35s}
 .page-head>.wrap>.lede{animation-delay:.5s}
 .js .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .8s ease,transform .9s var(--bounce);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
@@ -304,6 +317,7 @@ textarea{min-height:120px;resize:vertical}
   .top nav{flex-wrap:wrap}
   .top nav a:not(.btn){padding:12px 0;font:800 2rem var(--display);letter-spacing:-.04em;border-radius:0}
   .top nav a:not(.btn):hover{background:none;transform:none;color:var(--lime)}
+  .hero-main{grid-template-columns:1fr}
   .sec-head,.hero-foot,.proj,.cols2,.fcols{grid-template-columns:1fr}
   .who{border-left:0;padding-left:0}
   .rows>li{grid-template-columns:50px 1fr}
