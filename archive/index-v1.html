@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CafeSites — We craft digital experiences for cafés</title>
+<meta name="theme-color" content="#15100d">
+<meta name="description" content="CafeSites designs fast, beautiful websites for cafés: online menus, ordering, reservations and local search, built to bring more guests through the door.">
+<script>document.documentElement.classList.add('pre')</script>
+<style>
+  :root{
+    color-scheme:dark; --cream:#15100d; --paper:#1f1813; --espresso:#f5ebdd; --roast:#c9b8a6; --accent:#f08a6c; --deep:#0b0806;
+    --terracotta:#c4553a; --terracotta-d:#a8432b; --sage:#7d8f6a; --line:#3a2d25;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--espresso);background:var(--cream);line-height:1.6}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--terracotta);outline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--serif);line-height:1.15;font-weight:700}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+  .eyebrow{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+  section{padding:84px 0}
+  .lead{font-size:1.1rem;color:var(--roast);max-width:620px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:rgba(21,16,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:var(--serif);font-size:1.4rem;font-weight:700;text-decoration:none}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:28px;list-style:none;padding:0}
+  nav ul a{text-decoration:none;font-size:.95rem;color:var(--roast)}
+  nav ul a:hover{color:var(--accent)}
+  .btn{display:inline-block;background:var(--terracotta);color:#fff;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:600;transition:background .2s,transform .2s}
+  .btn:hover{background:var(--terracotta-d);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--espresso);border:2px solid var(--espresso)}
+  .btn.ghost:hover{background:var(--espresso);color:var(--cream)}
+  .btn.sm{padding:9px 20px;font-size:.9rem}
+
+  /* hero */
+  .hero{padding:72px 0 96px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:20px}
+  .hero h1 em{color:var(--accent);font-style:italic}
+  .hero p{margin-bottom:30px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* phone mockup, pure CSS */
+  .phone{width:270px;margin:0 auto;background:var(--deep);border:1px solid #4a3a30;border-radius:38px;padding:12px;box-shadow:0 30px 70px -20px rgba(240,138,108,.25);--rot:3deg;animation:bob 5s ease-in-out infinite}
+  .screen{background:var(--paper);border-radius:28px;overflow:hidden;min-height:490px}
+  .s-hero{height:170px;background:linear-gradient(135deg,#8a5a3c,#c4553a);display:flex;align-items:flex-end;padding:16px;color:#fff;font-family:var(--serif);font-size:1.3rem;font-weight:700}
+  .s-body{padding:16px}
+  .s-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.85rem}
+  .s-row b{color:var(--accent)}
+  .s-btn{margin-top:16px;text-align:center;background:var(--terracotta);color:#fff;border-radius:999px;padding:10px;font-size:.85rem;font-weight:600}
+
+  /* services */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:40px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px}
+  .card .ico{font-size:1.8rem;margin-bottom:12px}
+  .card h3{font-size:1.2rem;margin-bottom:8px}
+  .card p{color:var(--roast);font-size:.97rem}
+
+  /* showcase */
+  .dark{background:var(--deep);color:#f5ebdd}
+  .dark .eyebrow{color:#f0a58f}
+  .dark .lead{color:#d9c9b8}
+  .work{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;margin-top:40px}
+  .site{border-radius:16px;overflow:hidden;background:var(--paper);color:var(--espresso)}
+  .bar{height:28px;background:#2a201a;display:flex;gap:6px;align-items:center;padding:0 12px}
+  .bar i{width:9px;height:9px;border-radius:50%;background:#5a4a3f}
+  .shot{height:200px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+  .shot strong{font-family:var(--serif);font-size:1.5rem}
+  .shot small{opacity:.9}
+  .a{background:linear-gradient(160deg,#3c2a20,#8a5a3c)}
+  .b{background:linear-gradient(160deg,#4d6b4a,#a9bd8c)}
+  .c{background:linear-gradient(160deg,#c4553a,#f0a58f)}
+  .meta{padding:18px 20px}
+  .meta h3{font-size:1.1rem}
+  .meta p{font-size:.9rem;color:var(--roast);margin-top:4px}
+  .tag{display:inline-block;margin-top:10px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--roast)}
+  .note{margin-top:22px;font-size:.85rem;color:#b9a897}
+
+  /* process */
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px;padding:0;list-style:none}
+  .steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .steps li::before{content:"0" counter(s);font-family:var(--serif);font-size:2rem;color:var(--accent);display:block;margin-bottom:6px}
+  .steps h3{font-size:1.1rem;margin-bottom:6px}
+  .steps p{font-size:.95rem;color:var(--roast)}
+
+  /* goals */
+  .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:40px}
+  .goal{border-left:4px solid var(--sage);padding:6px 0 6px 18px}
+  .goal b{font-family:var(--serif);font-size:1.25rem;display:block}
+  .goal span{color:var(--roast);font-size:.95rem}
+
+  /* contact */
+  .contact{text-align:center;background:var(--terracotta);color:#fff}
+  .contact h2{margin-bottom:12px}
+  .contact p{max-width:520px;margin:0 auto 28px;opacity:.95}
+  .contact .btn{background:var(--deep);color:#f5ebdd}
+  .contact .btn:hover{background:#000}
+  footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--roast)}
+
+
+  /* ===== motion ===== */
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--terracotta);transform:scaleX(0);transform-origin:0 50%;z-index:20}
+  header{transition:box-shadow .3s}
+  header.stuck{box-shadow:0 8px 24px -14px rgba(43,29,22,.4)}
+  nav ul a{position:relative}
+  nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--terracotta);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  nav ul a:hover::after{transform:scaleX(1)}
+
+  .hero{position:relative;overflow:hidden}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+  .hero::before{width:380px;height:380px;background:#c4553a;top:-80px;right:-60px}
+  .hero::after{width:320px;height:320px;background:#5c6e4a;bottom:-100px;left:-80px;animation-delay:-7s}
+  .hero .wrap{position:relative;z-index:1}
+  @keyframes drift{to{transform:translate(-60px,50px) scale(1.15)}}
+  .w{display:inline-block;opacity:0;transform:translateY(40px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * .09s + .1s)}
+  .hero .eyebrow,.hero .lead,.hero .cta{opacity:0;animation:rise .8s ease forwards}
+  .hero .lead{animation-delay:.75s}.hero .cta{animation-delay:.95s}
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  .float{position:absolute;font-size:2rem;z-index:1;opacity:.85;pointer-events:none;animation:floaty 6s ease-in-out infinite}
+  .f1{top:14%;left:48%}.f2{bottom:10%;left:6%;font-size:2.4rem;animation-delay:-2s}.f3{top:58%;right:5%;animation-delay:-4s}
+  @keyframes floaty{50%{transform:translateY(-22px) rotate(12deg)}}
+  @keyframes bob{50%{transform:translateY(-14px) rotate(var(--rot))}0%,100%{transform:translateY(0) rotate(var(--rot))}}
+
+  /* phone screen */
+  .screen{position:relative}
+  .s-row{opacity:0;transform:translateX(-16px);animation:slidein .5s ease forwards}
+  .s-row:nth-child(1){animation-delay:1.1s}.s-row:nth-child(2){animation-delay:1.3s}.s-row:nth-child(3){animation-delay:1.5s}.s-row:nth-child(4){animation-delay:1.7s}
+  @keyframes slidein{to{opacity:1;transform:none}}
+  .s-btn{animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(196,85,58,.5)}70%,100%{box-shadow:0 0 0 14px rgba(196,85,58,0)}}
+  .toast{position:absolute;left:12px;right:12px;top:12px;background:var(--deep);border:1px solid #4a3a30;color:#fff;border-radius:14px;padding:10px 12px;font-size:.78rem;transform:translateY(-120px);animation:toast 6s ease-in-out 2.5s infinite}
+  @keyframes toast{0%,8%{transform:translateY(-120px)}14%,42%{transform:translateY(0)}50%,100%{transform:translateY(-120px)}}
+
+  /* marquee */
+  .marquee{background:#241a14;color:#f5ebdd;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;font-family:var(--serif);font-size:1.2rem}
+  .marquee div{display:inline-block;animation:scroll 30s linear infinite}
+  .marquee:hover div{animation-play-state:paused}
+  .marquee span{margin:0 22px}
+  .marquee span:nth-child(even){color:#f0a58f}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* scroll reveal (class "js" only added when motion is allowed) */
+  .js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* hover life */
+  .card,.steps li,.site{transition:transform .3s,box-shadow .3s}
+  .card:hover,.steps li:hover{transform:translateY(-6px);box-shadow:0 18px 30px -18px rgba(43,29,22,.4)}
+  .card:hover .ico{animation:wiggle .6s}
+  @keyframes wiggle{25%{transform:rotate(-14deg) scale(1.15)}60%{transform:rotate(10deg) scale(1.15)}}
+  .site{transition:transform .15s,box-shadow .3s;will-change:transform}
+  .site:hover{box-shadow:0 24px 40px -20px rgba(0,0,0,.6)}
+  .shot{transition:filter .4s}.site:hover .shot{filter:saturate(1.35) brightness(1.06)}
+  .goal{border-left-color:transparent;background:linear-gradient(var(--sage),var(--sage)) left/4px 0 no-repeat;transition:background-size .8s .2s}
+  .goal.in,.goal:not(.reveal){background-size:4px 100%}
+  .contact{background:linear-gradient(120deg,#c4553a,#b84a30,#a8432b,#c4553a);background-size:300% 300%;animation:grad 9s ease infinite}
+  @keyframes grad{50%{background-position:100% 50%}}
+
+
+  /* ===== gsap / three layer ===== */
+  .pre .hero .wrap{visibility:hidden}
+  .gl{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.12),#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,.12),#000 62%)}
+  .has-gl .float{display:none}
+  .gsap .w,.gsap .hero .eyebrow,.gsap .hero .lead,.gsap .hero .cta{animation:none;opacity:1;transform:none}
+  .gsap .btn{transition:background .2s}
+  .gsap .btn:hover{transform:none}
+  .sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+  .sw>span{display:inline-block}
+  .cursor{position:fixed;left:0;top:0;width:30px;height:30px;border:2px solid var(--terracotta);border-radius:50%;pointer-events:none;z-index:30;transition:width .25s,height .25s,background .25s}
+  .cursor.big{width:64px;height:64px;background:rgba(196,85,58,.15)}
+  @media (max-width:820px){
+    .hero .wrap{grid-template-columns:1fr}
+    .phone{--rot:0deg}
+    nav ul{display:none}
+    section{padding:60px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.w,.hero .eyebrow,.hero .lead,.hero .cta,.s-row{opacity:1!important;transform:none!important}.toast{display:none}.gl,.cursor{display:none}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#top">Cafe<span>Sites</span></a>
+    <ul>
+      <li><a href="#services">What we do</a></li>
+      <li><a href="#work">Our work</a></li>
+      <li><a href="#process">How it works</a></li>
+    </ul>
+    <a class="btn sm" href="#contact">Book a free call</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <span class="float f1" aria-hidden="true">☕</span><span class="float f2" aria-hidden="true">🥐</span><span class="float f3" aria-hidden="true">🫘</span>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Websites for cafés</p>
+        <h1><span class="w" style="--i:0">We</span> <span class="w" style="--i:1">craft</span> <span class="w" style="--i:2">digital</span> <span class="w" style="--i:3">experiences</span> <span class="w" style="--i:4">for</span> <em class="w" style="--i:5">cafés.</em></h1>
+        <p class="lead">Your café feels warm in person. We make your website feel the same, so more people find you, see your menu, and walk through your door.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Get your café online</a>
+          <a class="btn ghost" href="#work">See how it looks</a>
+        </div>
+      </div>
+      <div class="phone" role="img" aria-label="Example of a café website on a phone, showing a menu and a reserve-a-table button">
+        <div class="screen">
+          <div class="toast" aria-hidden="true">☕ New order · Table 4 · 2 flat whites</div>
+          <div class="s-hero">The Daily Grind</div>
+          <div class="s-body">
+            <div class="s-row"><span>Flat White</span><b>₹180</b></div>
+            <div class="s-row"><span>Cold Brew</span><b>₹220</b></div>
+            <div class="s-row"><span>Almond Croissant</span><b>₹160</b></div>
+            <div class="s-row"><span>Avocado Toast</span><b>₹290</b></div>
+            <div class="s-btn">Reserve a table</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div><span>Menus</span><span>✦</span><span>Online ordering</span><span>✦</span><span>Table booking</span><span>✦</span><span>Google Maps</span><span>✦</span><span>Instagram feed</span><span>✦</span><span>Mobile-first</span><span>✦</span><span>Easy updates</span><span>✦</span><span>Menus</span><span>✦</span><span>Online ordering</span><span>✦</span><span>Table booking</span><span>✦</span><span>Google Maps</span><span>✦</span><span>Instagram feed</span><span>✦</span><span>Mobile-first</span><span>✦</span><span>Easy updates</span><span>✦</span></div></div>
+
+  <!-- Services -->
+  <section id="services" style="background:var(--paper)">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>Everything your café needs online</h2>
+      <p class="lead">One simple, good-looking site that does the work for you, from the first search to the final order.</p>
+      <div class="grid">
+        <article class="card"><div class="ico" aria-hidden="true">📖</div><h3>Beautiful online menu</h3><p>Photos, prices and dietary tags that are easy to read on any phone and easy for you to update.</p></article>
+        <article class="card"><div class="ico" aria-hidden="true">🛵</div><h3>Ordering &amp; reservations</h3><p>Let guests book a table or order ahead, with a clear button on every page.</p></article>
+        <article class="card"><div class="ico" aria-hidden="true">📍</div><h3>Found on Google Maps</h3><p>Local search setup so people nearby see your hours, location and reviews first.</p></article>
+        <article class="card"><div class="ico" aria-hidden="true">📸</div><h3>Instagram, built in</h3><p>Your latest posts appear on the site automatically, so it always feels fresh.</p></article>
+        <article class="card"><div class="ico" aria-hidden="true">⚡</div><h3>Fast on every phone</h3><p>Most guests browse on mobile. We build mobile-first and keep pages light and quick.</p></article>
+        <article class="card"><div class="ico" aria-hidden="true">✏️</div><h3>Edit it yourself</h3><p>Change the specials board or opening hours in minutes, with no developer needed.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="dark">
+    <div class="wrap">
+      <p class="eyebrow">Our work</p>
+      <h2>Every café gets its own personality</h2>
+      <p class="lead">A specialty roaster, a garden bistro and a corner bakery all need different websites. Here is the range of looks we design.</p>
+      <div class="work">
+        <article class="site">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="shot a"><strong>Ember &amp; Oak</strong><small>Specialty coffee roaster</small></div>
+          <div class="meta"><h3>Dark, moody, premium</h3><p>Bean shop, subscriptions and a brew guide.</p><span class="tag">Sample concept</span></div>
+        </article>
+        <article class="site">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="shot b"><strong>Leaf &amp; Lantern</strong><small>Garden bistro</small></div>
+          <div class="meta"><h3>Fresh, airy, natural</h3><p>Seasonal menu, table booking and events.</p><span class="tag">Sample concept</span></div>
+        </article>
+        <article class="site">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="shot c"><strong>Sugar Lane</strong><small>Corner bakery</small></div>
+          <div class="meta"><h3>Bright, playful, friendly</h3><p>Pre-order cakes and daily bakes for pickup.</p><span class="tag">Sample concept</span></div>
+        </article>
+      </div>
+      <p class="note">These are example concepts to show our style. Real client projects are shared on request.</p>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>From first chat to first guest in four steps</h2>
+      <ol class="steps">
+        <li><h3>We listen</h3><p>A short call about your café, your guests and what you want more of.</p></li>
+        <li><h3>We design</h3><p>You see a look and feel that matches your brand before we build.</p></li>
+        <li><h3>We build</h3><p>Fast, mobile-friendly pages with your menu, map and booking set up.</p></li>
+        <li><h3>We launch &amp; support</h3><p>We go live together and stay around to help as you grow.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Goals -->
+  <section style="background:var(--paper)">
+    <div class="wrap">
+      <p class="eyebrow">What we aim for</p>
+      <h2>A website that earns its place</h2>
+      <div class="goals">
+        <div class="goal"><b>More walk-ins</b><span>Clear location, hours and directions.</span></div>
+        <div class="goal"><b>More orders</b><span>Ordering and booking one tap away.</span></div>
+        <div class="goal"><b>More regulars</b><span>Specials, events and loyalty ideas that bring people back.</span></div>
+        <div class="goal"><b>Less admin</b><span>Easy updates so you can focus on the coffee.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Ready to fill more tables?</h2>
+      <p>Tell us about your café. We will reply within one working day with ideas and a clear, honest quote.</p>
+      <!-- Replace with your real email / WhatsApp link before sharing -->
+      <a class="btn" href="mailto:[CONTACT_EMAIL]?subject=Website%20for%20my%20caf%C3%A9">Start the conversation</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 CafeSites · We craft digital experiences for cafés.</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+// Enhancements load from ./vendor. If they are blocked, the CSS animations and classic reveal below still work.
+(() => {
+  const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const G = !!(window.gsap && window.ScrollTrigger);
+  const root = document.documentElement;
+  const $$ = s => document.querySelectorAll(s);
+  const bar = document.querySelector('.progress'), hdr = document.querySelector('header');
+  const phoneBox = document.querySelector('.hero .wrap > div:last-child');
+  const ready = () => root.classList.remove('pre');
+  setTimeout(ready, 4000); // failsafe: never leave the hero hidden
+
+  const onScroll = () => {
+    const max = root.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    hdr.classList.toggle('stuck', scrollY > 10);
+    if (!rm && !G && scrollY < innerHeight) phoneBox.style.transform = `translateY(${scrollY * .12}px)`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (rm) return ready(); // reduced motion: static page, everything stays visible
+
+  tilt();
+  beans();
+  if (G) { try { gsapMode(); } catch (err) { console.error(err); bail(); } } else classic();
+
+  /* ---------- classic CSS-only reveal (fallback when GSAP is unavailable) ---------- */
+  function classic() {
+    ready();
+    $$('.hero, .hero *').forEach(e => e.getAnimations().forEach(a => a.currentTime = 0)); // replay hero intro now that it is visible
+    root.classList.add('js');
+    const els = $$('section:not(.hero) :is(.eyebrow,h2,.lead,.card,.site,.steps li,.goal,.contact p,.contact .btn)');
+    els.forEach(el => { el.classList.add('reveal'); el.style.setProperty('--d', Math.min([...el.parentNode.children].indexOf(el), 5) * .1 + 's'); });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      setTimeout(() => e.target.classList.remove('reveal'), 1400); // restore snappy hover transitions
+    }), { threshold: .15 });
+    els.forEach(el => io.observe(el));
+  }
+
+  /* if GSAP throws halfway, undo what it hid and use the classic path */
+  function bail() {
+    root.classList.remove('gsap');
+    $$('section *, .hero *').forEach(e => { e.style.opacity = ''; e.style.transform = ''; e.style.transition = ''; });
+    $$('.sw>span').forEach(e => e.style.transform = '');
+    classic();
+  }
+
+  /* ---------- 3D tilt on work cards (mouse only) ---------- */
+  function tilt() {
+    if (!matchMedia('(hover:hover)').matches) return;
+    $$('.site').forEach(c => {
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+      });
+      c.addEventListener('mouseleave', () => c.style.transform = '');
+    });
+  }
+
+  /* ---------- Three.js: floating 3D coffee beans behind the hero ---------- */
+  function beans() {
+    if (!window.THREE) return;
+    const hero = document.querySelector('.hero');
+    const canvas = document.createElement('canvas');
+    canvas.className = 'gl'; canvas.setAttribute('aria-hidden', 'true');
+    try {
+      const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      hero.prepend(canvas); root.classList.add('has-gl');
+      r.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 100);
+      cam.position.z = 16;
+      scene.add(new THREE.AmbientLight(0xffe8d0, .8));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(5, 8, 10); scene.add(sun);
+      const rim = new THREE.PointLight(0xc4553a, 1.2, 40); rim.position.set(-8, -4, 6); scene.add(rim);
+
+      const N = innerWidth < 700 ? 14 : 30, rnd = (a, b) => a + Math.random() * (b - a);
+      const body = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 28, 20), new THREE.MeshStandardMaterial({ roughness: .45, metalness: .05 }), N);
+      const seam = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 28, 8), new THREE.MeshStandardMaterial({ color: 0x1a0f0a, roughness: .8 }), N); // dark centre line = bean crease
+      const col = new THREE.Color(), data = [];
+      for (let i = 0; i < N; i++) {
+        data.push({ x: rnd(-11, 11), y: rnd(-6, 6), z: rnd(-7, 3), s: rnd(.45, .95), rx: rnd(0, 6), ry: rnd(0, 6), vx: rnd(-.4, .4), vy: rnd(-.4, .4), ph: rnd(0, 6.28) });
+        body.setColorAt(i, col.setHSL(.07, .55, rnd(.32, .48)));
+      }
+      const group = new THREE.Group(); group.add(body, seam); scene.add(group);
+
+      const m = new THREE.Matrix4(), q = new THREE.Quaternion(), eu = new THREE.Euler(), sc = new THREE.Vector3(), pos = new THREE.Vector3();
+      const place = t => data.forEach((b, i) => {
+        eu.set(b.rx + t * b.vx, b.ry + t * b.vy, 0); q.setFromEuler(eu);
+        pos.set(b.x, b.y + Math.sin(t * .8 + b.ph) * .5, b.z);
+        body.setMatrixAt(i, m.compose(pos, q, sc.set(b.s, b.s * .62, b.s * .7)));
+        seam.setMatrixAt(i, m.compose(pos, q, sc.set(b.s * 1.005, b.s * .04, b.s * .705)));
+      });
+
+      const size = () => { const w = hero.clientWidth, h = hero.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+      new ResizeObserver(size).observe(hero); size();
+      let mx = 0, my = 0, vis = true;
+      addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+      new IntersectionObserver(([e]) => vis = e.isIntersecting).observe(hero); // stop rendering when off-screen
+      const clock = new THREE.Clock();
+      (function loop() {
+        requestAnimationFrame(loop);
+        if (!vis) return;
+        place(clock.getElapsedTime());
+        body.instanceMatrix.needsUpdate = seam.instanceMatrix.needsUpdate = true;
+        if (body.instanceColor) body.instanceColor.needsUpdate = true;
+        group.rotation.y = scrollY * .0009;
+        cam.position.x += (mx * 3 - cam.position.x) * .05;
+        cam.position.y += (-my * 2 - cam.position.y) * .05;
+        cam.lookAt(0, 0, 0);
+        r.render(scene, cam);
+      })();
+    } catch (err) { // no WebGL: drop the canvas, emoji floaters come back
+      console.warn('3D disabled', err); canvas.remove(); root.classList.remove('has-gl');
+    }
+  }
+
+  /* ---------- GSAP: hero intro, scroll reveals, split headings, cursor, magnets ---------- */
+  function gsapMode() {
+    root.classList.add('gsap');
+    gsap.registerPlugin(ScrollTrigger);
+
+    // hero intro
+    gsap.set(phoneBox, { opacity: 0, y: 90, scale: .88 });
+    gsap.timeline({ defaults: { ease: 'power4.out' }, delay: .1 })
+      .from('.hero .eyebrow', { y: 24, opacity: 0, duration: .7 })
+      .from('.hero .w', { y: 70, opacity: 0, rotationX: -70, transformOrigin: '0 100%', duration: 1, stagger: .08 }, '<.1')
+      .from('.hero .lead', { y: 30, opacity: 0, duration: .8 }, '-=.6')
+      .from('.hero .cta .btn', { y: 30, opacity: 0, scale: .9, duration: .7, stagger: .12 }, '-=.5')
+      .to(phoneBox, { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'back.out(1.4)' }, .3);
+    ready();
+
+    // hero parallax on scroll
+    const hs = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
+    gsap.to(phoneBox, { yPercent: 14, ease: 'none', scrollTrigger: hs });
+    gsap.to('.hero .wrap > div:first-child', { yPercent: -6, ease: 'none', scrollTrigger: hs });
+
+    // split section headings into words that slide up from a mask
+    $$('section:not(.hero) h2').forEach(h => {
+      const words = h.textContent.trim().split(/\s+/);
+      h.textContent = '';
+      words.forEach((w, i) => {
+        const outer = document.createElement('span'), inner = document.createElement('span');
+        outer.className = 'sw'; inner.textContent = w; outer.append(inner); h.append(outer, i < words.length - 1 ? ' ' : '');
+      });
+      const inner = h.querySelectorAll('.sw>span');
+      gsap.set(inner, { yPercent: 110 });
+      ScrollTrigger.create({ trigger: h, start: 'top 88%', once: true, onEnter: () => gsap.to(inner, { yPercent: 0, duration: .9, stagger: .06, ease: 'power4.out' }) });
+    });
+
+    // batch reveal: cards, steps, work, goals, small text (CSS transitions paused while GSAP animates)
+    const sel = 'section:not(.hero) :is(.eyebrow,.lead,.card,.site,.steps li,.goal,.contact p)';
+    $$(sel).forEach(e => e.style.transition = 'none');
+    gsap.set(sel, { opacity: 0, y: 60 });
+    ScrollTrigger.batch(sel, {
+      start: 'top 90%', once: true,
+      onEnter: els => gsap.to(els, {
+        opacity: 1, y: 0, duration: .9, stagger: .12, ease: 'power3.out', overwrite: true,
+        onComplete: () => els.forEach(e => { gsap.set(e, { clearProps: 'transform,opacity' }); e.style.transition = ''; })
+      })
+    });
+
+    // card images drift slightly against the scroll
+    $$('.site .shot strong').forEach(el => gsap.to(el, { y: -18, ease: 'none', scrollTrigger: { trigger: el, scrub: true } }));
+
+    // marquee speeds up with scroll velocity, then eases back
+    const mq = document.querySelector('.marquee div').getAnimations()[0];
+    let vel = 0;
+    ScrollTrigger.create({ onUpdate: self => vel = self.getVelocity() });
+    gsap.ticker.add(() => { vel *= .92; if (mq) mq.playbackRate = 1 + Math.min(Math.abs(vel) / 500, 5); });
+
+    // custom cursor and magnetic buttons (mouse devices only)
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      const c = document.createElement('div'); c.className = 'cursor'; c.setAttribute('aria-hidden', 'true'); document.body.append(c);
+      gsap.set(c, { xPercent: -50, yPercent: -50 });
+      const cx = gsap.quickTo(c, 'x', { duration: .35, ease: 'power3' }), cy = gsap.quickTo(c, 'y', { duration: .35, ease: 'power3' });
+      addEventListener('mousemove', e => { cx(e.clientX); cy(e.clientY); });
+      $$('a,.card,.site').forEach(el => { el.addEventListener('mouseenter', () => c.classList.add('big')); el.addEventListener('mouseleave', () => c.classList.remove('big')); });
+      $$('.btn').forEach(b => {
+        const x = gsap.quickTo(b, 'x', { duration: .4, ease: 'power3' }), y = gsap.quickTo(b, 'y', { duration: .4, ease: 'power3' });
+        b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .3); y((e.clientY - r.top - r.height / 2) * .4); });
+        b.addEventListener('mouseleave', () => { x(0); y(0); });
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#14100d"/>
+  <!-- cup -->
+  <path d="M14 26h30v10a13 13 0 0 1-13 13h-4A13 13 0 0 1 14 36z" fill="#ff6a3d"/>
+  <!-- handle -->
+  <path d="M44 29h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#ff6a3d" stroke-width="4" stroke-linecap="round"/>
+  <!-- steam -->
+  <path d="M23 20c-3-3 3-5 0-9M33 20c-3-3 3-5 0-9" fill="none" stroke="#f1e8d8" stroke-width="3" stroke-linecap="round"/>
+</svg>
