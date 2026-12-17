@@ -21,6 +21,12 @@ const steps = [
   ["Launch", "We go live together, then stay on hand while you get used to it."],
 ];
 
+const fixes = [
+  ["Website not bringing guests?", "We look at what's slowing it down, like a hard-to-read menu, wrong hours or a hidden booking button, and fix it. No need to start from scratch."],
+  ["Menu that's hard to read", "We redesign your menu so guests can read it on a phone, see real prices and order or book in one tap."],
+  ["Logo and look feel tired?", "A fresh logo, colours and photos that match your café, so your site, Instagram and signage all feel like one place."],
+];
+
 export default function Home() {
   return (
     <>
@@ -110,6 +116,27 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap">
+          <div className="sec-head rv">
+            <p className="tag">04 — Already have a café site?</p>
+            <h2>Not working well? <em>We&apos;ll help you fix it.</em></h2>
+          </div>
+          <ol className="rows">
+            {fixes.map(([t, d], i) => (
+              <li className="rv" key={t}>
+                <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ol>
+          <Link className="btn rv" href="/contact" style={{ marginTop: 40 }}>
+            Get a free site check →
+          </Link>
         </div>
       </section>
 
