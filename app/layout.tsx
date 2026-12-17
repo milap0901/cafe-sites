@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
 import { Bricolage_Grotesque } from "next/font/google";
-import { CONTACT_EMAIL, SITE_URL } from "@/data/site";
+import { CONTACT_EMAIL, SITE_URL, WHATSAPP_NUMBER } from "@/data/site";
 import "./globals.css";
 
 // Chunky display font for headlines; self-hosted by Next at build time.
@@ -46,6 +46,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <a className="wa" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+          WhatsApp
+        </a>
         <Motion />
       </body>
     </html>

@@ -33,9 +33,17 @@ const faqs = [
   ["What happens after launch?", "We stay available for questions and updates. If you’d rather make changes yourself, we show you how."],
 ];
 
+// Same questions as below, in a form Google can show as expandable answers in search results.
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+
 export default function Services() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <section className="page-head">
         <div className="wrap">
           <p className="tag">Services</p>

@@ -328,3 +328,7 @@ textarea{min-height:120px;resize:vertical}
   .scrub .sw{opacity:1}
   .curtain,.cursor{display:none}
 }
+
+/* floating WhatsApp shortcut: one tap to reach us from any page */
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:110;background:var(--lime);color:var(--bg);font:700 .85rem var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:14px 20px;border-radius:99px;box-shadow:0 10px 30px -10px rgba(0,0,0,.7);transition:background .25s,color .25s}
+.wa:hover{background:var(--tomato);color:#fff}
