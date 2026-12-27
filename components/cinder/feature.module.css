@@ -1,0 +1,82 @@
+.feature {
+  container-type: inline-size;
+  background:
+    linear-gradient(90deg, #12080296, transparent),
+    url("/photos/slate.webp") 70% 63% / cover;
+  color: #fff1dc;
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(15px, 2vw, 30px);
+  margin-bottom: clamp(16px, 1.8vw, 32px);
+}
+.dish {
+  width: 45%;
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-51%);
+  transition: scale 0.65s;
+  transform-origin: center top;
+}
+.copy {
+  position: relative;
+  z-index: 1;
+  padding: 5cqw;
+  width: 56%;
+  font-size: clamp(12px, 1.4cqw, 22px);
+  font-weight: 600;
+  color: #ffc18b;
+}
+.copy strong {
+  display: block;
+  font-size: 5.6cqw;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  color: #fff1dc;
+  margin: 0.12em 0 0.52em;
+}
+.cta {
+  display: inline-flex;
+  background: #fff1dc;
+  align-items: center;
+  gap: 1em;
+  border-radius: 100px;
+  padding: 0.72em 1.25em;
+  color: #241508;
+  font-weight: 700;
+}
+.cta svg {
+  width: 1.12em;
+  height: 1.12em;
+}
+.feature:hover .cta {
+  background: #ffc18b;
+}
+.feature:hover .dish {
+  scale: 1.04;
+}
+@container (max-width:640px) {
+  .copy {
+    padding: 6cqw 0 6cqw 5cqw;
+    font-size: clamp(11px, 3cqw, 16px);
+  }
+  .copy strong {
+    font-size: 9.4cqw;
+    line-height: 0.95;
+    max-width: 5em;
+    margin: 0.32em 0 0.52em;
+  }
+  .dish {
+    right: -8%;
+    width: 60%;
+    top: 52%;
+  }
+  .cta {
+    padding: 0.8em 1.12em;
+    gap: 0.6em;
+    font-size: 1.08em;
+  }
+}

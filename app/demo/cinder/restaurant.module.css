@@ -1,0 +1,744 @@
+.restaurant {
+  --gold: #f7bb7b;
+  --cream: #fff1de;
+  --rule: #ffe6c930;
+  --head: 122px;
+  --width: min(88%, 1440px);
+  --tall: calc(100svh - var(--head));
+  background: #100b08;
+  color: var(--cream);
+  min-height: 100svh;
+}
+.restaurant :focus-visible {
+  outline-color: var(--gold);
+  outline-offset: 2px;
+}
+.restaurant p {
+  color: #e3d4c4;
+  font-size: clamp(16px, 1.3vw, 21px);
+  max-width: 38ch;
+}
+.restaurant :is(h1, h2, h3) {
+  font: 400 1em/0.94 var(--serif);
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.restaurant em {
+  color: var(--gold);
+  font-size: 1em;
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #100b08;
+}
+.strip,
+.mast,
+.brand,
+.tabs,
+.right,
+.bag,
+.more,
+.controls,
+.options,
+.add,
+.quantity,
+.total,
+.strip a,
+.eyebrow,
+.more a,
+.more button,
+.kitchen a {
+  display: flex;
+  align-items: center;
+}
+.strip,
+.mast,
+.more,
+.total {
+  justify-content: space-between;
+}
+.strip {
+  height: 42px;
+  padding-inline: max(6%, calc(50% - 720px));
+  background: #ffeed8;
+  color: #392416;
+  font-size: 14px;
+  font-weight: 700;
+}
+.strip span {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.strip a {
+  height: 100%;
+  gap: 6px;
+}
+.strip svg {
+  width: 17px;
+}
+.strip a:hover,
+.right a:hover,
+.more :is(button, a):hover,
+.continue:hover,
+.line button:hover,
+.kitchen a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mast,
+.more,
+.scene,
+.kitchen {
+  width: var(--width);
+  margin-inline: auto;
+}
+.mast {
+  height: calc(var(--head) - 42px);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.restaurant .brand {
+  gap: 10px;
+  font:
+    400 clamp(23px, 2.1vw, 36px)/1.15 Georgia,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  max-width: 29%;
+}
+.brand svg {
+  color: var(--gold);
+  flex: none;
+}
+.brand span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tabs {
+  height: 100%;
+  gap: clamp(22px, 4vw, 80px);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.tabs a,
+.right a,
+.eyebrow,
+.more {
+  font-size: clamp(12px, 0.95vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.tabs a {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 100%;
+}
+.tabs a::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.tabs a[aria-current],
+.tabs a:hover,
+.eyebrow {
+  color: var(--gold);
+}
+.tabs a[aria-current]::after {
+  transform: scaleX(1);
+}
+.right {
+  gap: 34px;
+}
+.bag {
+  height: 44px;
+  gap: 8px;
+}
+.bag span {
+  min-width: 24px;
+  padding: 0 4px;
+  line-height: 24px;
+  border-radius: 15px;
+  background: var(--gold);
+  color: #20160b;
+  font-size: 13px;
+  font-weight: bold;
+}
+.course,
+.kitchen {
+  scroll-margin-top: var(--head);
+}
+.course {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  min-height: var(--tall);
+  overflow: hidden;
+  background:
+    linear-gradient(to top, #0b0705ed, transparent 25%),
+    linear-gradient(90deg, #0d0806a1, transparent 66%),
+    url("/photos/slate.webp") 60% 62% / cover;
+}
+.scene {
+  flex: 1;
+  display: grid;
+  position: relative;
+  align-items: center;
+  grid-template-columns: 41% 59%;
+  padding-block: clamp(32px, 5svh, 96px) 18px;
+}
+.food {
+  pointer-events: none;
+  grid-column: 2;
+  grid-row: 1;
+  position: absolute;
+  justify-self: center;
+  width: min(111%, calc(var(--tall) * 1.04), 850px);
+}
+.copy {
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+}
+.eyebrow {
+  gap: 12px;
+  letter-spacing: 0.22em;
+}
+.eyebrow i {
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+}
+.restaurant h2 {
+  font-size: clamp(72px, min(8.7vw, 13svh), 156px);
+  margin: 22px 0 24px;
+}
+.copy h2 em {
+  display: block;
+}
+.price {
+  font-size: clamp(26px, 2.2vw, 42px);
+  margin: 20px 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+.controls {
+  gap: 14px;
+}
+.quantity,
+.add,
+.options {
+  border-radius: 6px;
+  overflow: hidden;
+}
+.quantity {
+  border: 1px solid #f5dac778;
+  flex: none;
+}
+.quantity button,
+.quantity span {
+  width: 44px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+.quantity button:disabled {
+  opacity: 0.45;
+}
+.quantity span {
+  font-size: 16px;
+  width: 34px;
+}
+.quantity button:focus-visible,
+.options button:focus-visible {
+  outline-offset: -4px;
+}
+.quantity button:hover,
+.options button:hover {
+  background: #ffebd81a;
+}
+.add {
+  height: 52px;
+  background: var(--cream);
+  color: #23170b;
+  gap: 24px;
+  justify-content: center;
+  padding-inline: 24px;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.add span {
+  font-size: 22px;
+  font-weight: 400;
+}
+.add:hover,
+.options [aria-pressed="true"],
+.options [aria-pressed="true"]:hover {
+  background: var(--gold);
+  color: #27180d;
+}
+.options {
+  margin-top: 20px;
+  border: 1px solid var(--rule);
+  width: fit-content;
+}
+.options button {
+  font-size: 14px;
+  min-height: 40px;
+  padding-inline: 14px;
+}
+.more {
+  position: relative;
+  height: 76px;
+  flex: none;
+  border-top: 1px solid var(--rule);
+}
+.more a,
+.more button {
+  gap: 10px;
+  min-height: 44px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.more button {
+  color: #ffe2c8;
+}
+.kitchen {
+  padding: clamp(66px, 9vw, 150px) 0;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 40px;
+  align-items: center;
+}
+.kitchen h2 {
+  font-size: clamp(68px, 7.2vw, 123px);
+}
+.kitchen h3,
+.drawer h2 {
+  font-size: 48px;
+  margin: 0 0 18px;
+}
+.kitchen small {
+  color: #cdb9a5;
+}
+.kitchen a {
+  margin-top: 24px;
+  gap: 8px;
+  font-weight: 650;
+  color: var(--gold);
+  width: fit-content;
+}
+.drawer {
+  margin: auto 0 auto auto;
+  position: fixed;
+  width: min(445px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overscroll-behavior: contain;
+  border: 0;
+  padding: 62px clamp(20px, 5vw, 38px);
+  background: #1c120e;
+  color: var(--cream);
+}
+.drawer[open] {
+  animation: enter 0.3s ease-out;
+}
+@keyframes enter {
+  from {
+    transform: translateX(100%);
+  }
+}
+.drawer::backdrop {
+  background: #080400a3;
+  backdrop-filter: blur(5px);
+}
+.close {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  width: 44px;
+  height: 44px;
+  font-size: 32px;
+}
+.drawer p {
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+.drawer .add,
+.continue {
+  width: 100%;
+}
+.continue {
+  height: 52px;
+  margin-top: 10px;
+}
+.line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  padding: 18px 0;
+}
+.line .quantity {
+  width: fit-content;
+}
+.line .quantity :is(button, span) {
+  height: 42px;
+}
+.line > button {
+  font-size: 14px;
+  color: var(--gold);
+  height: 44px;
+}
+.total {
+  margin: 22px 0;
+  font-size: 22px;
+}
+@media (max-height: 740px) and (min-width: 761px), (min-width: 761px) and (max-width: 960px) {
+  .restaurant {
+    --head: 106px;
+  }
+  .copy h2 {
+    font-size: clamp(64px, min(8.8vw, 11.8svh), 94px);
+    margin: 14px 0 18px;
+  }
+  .copy p {
+    font-size: 16px;
+  }
+  .more {
+    height: 56px;
+  }
+  .scene {
+    padding-block: 22px 12px;
+  }
+  .food {
+    width: min(107%, max(390px, var(--tall)));
+  }
+  .price {
+    margin: 12px 0;
+  }
+  .add {
+    gap: 9px;
+    padding-inline: 15px;
+    font-size: 15px;
+  }
+  .controls {
+    gap: 10px;
+  }
+  .quantity button {
+    width: 38px;
+  }
+  .options button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .right {
+    gap: 16px;
+  }
+}
+@media (max-width: 960px) {
+  .restaurant {
+    --width: 92%;
+  }
+  .right a {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .restaurant {
+    --width: 89%;
+    --head: 146px;
+  }
+  .strip {
+    padding-inline: 5.5%;
+    font-size: 13px;
+  }
+  .strip span {
+    display: none;
+  }
+  .mast {
+    align-content: space-between;
+    flex-wrap: wrap;
+  }
+  .restaurant .brand {
+    max-width: 75%;
+    gap: 7px;
+    font-size: 22px;
+  }
+  .brand svg {
+    width: 18px;
+  }
+  .right,
+  .brand {
+    height: 56px;
+  }
+  .tabs {
+    position: relative;
+    left: auto;
+    transform: none;
+    order: 3;
+    height: 47px;
+    width: 100%;
+    justify-content: space-around;
+    gap: 0;
+  }
+  .tabs a {
+    padding-inline: 10px;
+  }
+  .course {
+    background:
+      linear-gradient(to top, #100905 0%, #100905ec 35%, transparent 70%),
+      url("/photos/slate.webp") 77% top / auto max(360px, 62%) no-repeat,
+      #100905;
+  }
+  .scene {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 0 18px;
+  }
+  .food {
+    position: relative;
+    width: min(105%, max(260px, 48svh));
+    margin-block: -1svh -2.8svh;
+  }
+  .copy {
+    text-align: center;
+    width: 100%;
+  }
+  .eyebrow {
+    display: none;
+  }
+  .copy h2 {
+    font-size: clamp(40px, 10.5vw, 66px);
+    margin: 0 0 12px;
+  }
+  .copy h2 em {
+    display: inline;
+  }
+  .copy p {
+    font-size: 15px;
+    line-height: 1.48;
+    margin: auto;
+    max-width: 41ch;
+  }
+  .price {
+    margin: 12px 0;
+    font-size: 25px;
+  }
+  .controls,
+  .options {
+    justify-content: center;
+  }
+  .options {
+    margin: 15px auto 0;
+  }
+  .options button {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+  .add {
+    padding-inline: 16px;
+    gap: 12px;
+    font-size: 15px;
+    height: 48px;
+  }
+  .quantity button,
+  .quantity span {
+    height: 46px;
+  }
+  .controls {
+    gap: 10px;
+  }
+  .controls .add {
+    flex: 1;
+    max-width: 215px;
+  }
+  .more {
+    height: 58px;
+    font-size: 11px;
+  }
+  .kitchen {
+    display: block;
+  }
+  .kitchen .eyebrow {
+    display: flex;
+  }
+  .kitchen > div + div {
+    margin-top: 40px;
+  }
+}
+@media (max-width: 374px) {
+  .restaurant {
+    --width: 92%;
+  }
+  .controls .quantity button {
+    width: 38px;
+  }
+  .copy h2 {
+    font-size: 36px;
+  }
+  .options button {
+    padding: 0 9px;
+  }
+  .controls .add {
+    padding: 0 9px;
+  }
+}
+@media (max-height: 730px) and (max-width: 760px) {
+  .restaurant {
+    --head: 126px;
+  }
+  .brand,
+  .right {
+    height: 42px;
+  }
+  .tabs {
+    height: 42px;
+  }
+  .food {
+    width: min(96%, 40svh);
+    margin-block: -1svh -1.8svh;
+  }
+  .price {
+    margin: 6px 0;
+  }
+  .copy p {
+    font-size: 14px;
+  }
+  .more {
+    height: 46px;
+  }
+}
+
+@media (min-width: 550px) and (max-height: 520px) {
+  .restaurant {
+    --head: 90px;
+    --width: 94%;
+  }
+  .strip {
+    height: 36px;
+    padding-inline: 3%;
+  }
+  .mast {
+    height: 54px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  .restaurant .brand {
+    font-size: 17px;
+    max-width: 25%;
+    letter-spacing: 0.1em;
+  }
+  .tabs {
+    position: static;
+    transform: none;
+    order: 0;
+    width: auto;
+    gap: 2px;
+    height: 54px;
+  }
+  .tabs a {
+    padding-inline: 8px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .scene {
+    display: grid;
+    grid-template-columns: 47% 53%;
+    padding: 14px 0;
+  }
+  .food {
+    margin: 0;
+    position: absolute;
+    width: min(100%, 78svh);
+    align-self: center;
+  }
+  .course {
+    background:
+      linear-gradient(90deg, #0d0806a1, transparent),
+      url("/photos/slate.webp") center/cover;
+  }
+  .copy {
+    text-align: left;
+  }
+  .copy h2 {
+    font-size: min(5.8vw, 40px);
+    margin: 0 0 8px;
+  }
+  .copy h2 em {
+    display: inline;
+  }
+  .copy p {
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.35;
+  }
+  .copy .eyebrow,
+  .right a {
+    display: none;
+  }
+  .price {
+    font-size: 20px;
+    margin: 6px 0;
+  }
+  .controls {
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  .controls .quantity button,
+  .controls .quantity span {
+    height: 38px;
+    width: 33px;
+  }
+  .controls .add {
+    height: 40px;
+    font-size: 14px;
+    gap: 5px;
+    padding: 0 6px;
+    flex: 1;
+  }
+  .options {
+    margin: 8px 0 0;
+  }
+  .options button {
+    font-size: 12px;
+    min-height: 33px;
+    padding: 0 7px;
+  }
+  .more {
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more button {
+    display: none;
+  }
+}
+.scene:has([data-playing="true"]) .copy {
+  animation: present 0.85s 0.38s cubic-bezier(0.23, 0.68, 0.22, 1) backwards;
+}
+@keyframes present {
+  from {
+    transform: translateY(18px);
+    opacity: 0.3;
+  }
+}

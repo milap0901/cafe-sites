@@ -9,16 +9,19 @@ import { Arrow } from "./Shared";
 export default function ContactForm({
   initial,
   choice,
+  animated,
   includePlan,
 }: {
   initial: string;
   choice: string;
+  animated: boolean;
   includePlan: boolean;
 }) {
   const { brand, plan } = useStudio();
   const custom = Boolean(brand.name.trim() || brand.palette !== 0 || brand.theme !== "m1");
   const notes = [
-    custom && `Style: ${themes[brand.theme].label}, ${palettes[brand.palette].label}`,
+    animated && "I’d like an animated menu like the Cinder demo, with my own dishes.",
+    !animated && custom && `Style: ${themes[brand.theme].label}, ${palettes[brand.palette].label}`,
     includePlan && plan.features.length > 0 && `Features: ${plan.features.join(", ")}`,
     includePlan && plan.budget && `First-year budget: ${rupees(Number(plan.budget))}`,
     includePlan && plan.monthly && `Estimated running costs: ${rupees(Number(plan.monthly))}/month`,

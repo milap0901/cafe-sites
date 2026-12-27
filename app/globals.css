@@ -1417,3 +1417,18 @@ body:has(.contact) .links {
     max-width: 100%;
   }
 }
+
+/* The restaurant sample has its own navigation and a link back to CafeSites. */
+body:has([data-restaurant]) > :is(header, footer) {
+  display: none;
+}
+html:has([data-restaurant]) {
+  background: #100b08;
+  scroll-padding-top: 0;
+}
+html:has([data-restaurant] dialog[open]) {
+  overflow: hidden;
+}
+.page:has([data-restaurant]) {
+  animation: none;
+}

@@ -20,12 +20,11 @@ export const pages = {
   work: {
     title: "Sample café websites",
     description:
-      "Explore website concepts for a specialty roaster, a garden bistro and a neighbourhood bakery.",
+      "Explore an animated restaurant menu and sample websites for a coffee roaster, a garden bistro and a bakery.",
   },
   demo: {
-    title: "Try a pizza or ice cream menu",
-    description:
-      "Try a café menu redesign, send a sample order to the kitchen, alert the waiter and split the bill.",
+    title: "Try an animated menu or build your own dish",
+    description: "See a burger come together, design your own pizza or ice cream, and try a sample order.",
   },
   services: {
     title: "Services & packages",

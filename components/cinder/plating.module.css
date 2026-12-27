@@ -1,0 +1,125 @@
+.stage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  container-type: inline-size;
+  pointer-events: none;
+  isolation: isolate;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 73% 0 7%;
+  background: radial-gradient(ellipse, #000 12%, #050100bb 48%, transparent 71%);
+  filter: blur(5px);
+}
+.heat {
+  position: absolute;
+  width: 112%;
+  left: -6%;
+  bottom: 22%;
+  height: 76%;
+  mix-blend-mode: screen;
+  filter: blur(1.5px);
+}
+.stack {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 78%;
+}
+.stack > span {
+  position: absolute;
+  background-repeat: no-repeat;
+  translate: -50% -50%;
+  rotate: var(--angle);
+  clip-path: inset(0.18%);
+}
+.plate {
+  filter: brightness(0.83);
+}
+.piece {
+  filter: drop-shadow(0 1cqw 0.85cqw #170800a8);
+}
+.stage[data-playing="true"] .piece {
+  animation: land 0.8s var(--delay) backwards;
+}
+.stage[data-playing="true"] .stack {
+  animation: settle 2.6s ease-out both;
+}
+.stage[data-playing="true"][data-dish="steak"] .piece:nth-child(2) {
+  animation-name: sear;
+  animation-duration: 1s;
+}
+.stage[data-playing="true"][data-dish="pizza"] .piece:nth-child(2) {
+  animation-name: spin;
+}
+@keyframes land {
+  0% {
+    transform: translate(var(--drift), -100cqw) rotate(var(--twist));
+    opacity: 0;
+    animation-timing-function: ease-in;
+  }
+  18% {
+    opacity: 1;
+  }
+  64% {
+    transform: translateY(1cqw) scale(1.045, 0.92);
+    animation-timing-function: ease-out;
+  }
+  80% {
+    transform: translateY(-1.6cqw) scale(0.99, 1.025);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes sear {
+  0% {
+    transform: translateY(-94cqw) rotate(-22deg);
+    opacity: 0;
+  }
+  32% {
+    transform: translateY(-26cqw) rotate(-9deg);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  49% {
+    transform: translateY(-23cqw) rotate(-6deg);
+    animation-timing-function: ease-in;
+  }
+  68% {
+    transform: translateY(1cqw) scale(1.04, 0.91);
+  }
+  83% {
+    transform: translateY(-2cqw) rotate(2deg);
+  }
+}
+@keyframes spin {
+  0% {
+    transform: translateY(-73cqw) rotate(-60deg) scale(0.65);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(1cqw) rotate(2deg) scale(1.02, 0.95);
+  }
+  85% {
+    transform: translateY(-1cqw);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(0.92);
+  }
+  68% {
+    transform: scale(1.018);
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .stage[data-playing="false"] .piece {
+    opacity: 0;
+  }
+}

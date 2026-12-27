@@ -81,7 +81,7 @@ export const introductions = {
     label: "Website examples",
     title: "Choose a",
     accent: "style.",
-    copy: "Open a sample site to try buying coffee, booking a table or ordering a cake.",
+    copy: "Try an animated menu, buy sample coffee beans, book a table or order a cake.",
   },
   services: {
     label: "Services",

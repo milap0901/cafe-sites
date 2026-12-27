@@ -66,3 +66,11 @@ Choose **Try a menu** on Home or open **Menu demos**. Tap Pizza or Ice cream to 
 **Surprise me** generates a combination. **Reset** clears the builder. Use **Make another** for a separate item or **View order** to edit quantities and recipes. The first custom item replaces the untouched sample coffee and cookie. Manual basket changes are retained. Edits affect all copies of the selected recipe. Send an order to the kitchen to see the ingredients and confirm that the receipt and owner totals match.
 
 Change the fictional prices and names in `data/custom.ts`. The two 3 × 3 transparent WebP sheets in `public/photos` use zero-based row-major indices. `ingredients.webp` contains raw and baked bases followed by the seven toppings in data order. `scoops.webp` contains six flavours, a cup, a cone and a cherry. Keep indices in sync with `components/FoodArt.tsx` when replacing the art. The kitchen and order screens reuse the same compositor. Motion respects the browser's reduced-motion preference.
+
+### Animated restaurant website
+
+Open **Try a menu → Animated menu** or **Websites → Animated menu** to show the Cinder sample at `/demo/cinder`. Scroll or choose Burgers, Pizza or Steaks. Each section plays when the dish comes into view. Replay starts that scene again. The still version follows the device’s reduced motion setting. A name entered in the website editor carries through to the masthead.
+
+Use `data/cinder.ts` for dish names, prices in rupees, descriptions and steak options. The independent sample bag keeps quantities and steak preferences in memory. Placing a demo order clears it without sending an order or taking payment. **Get this design** opens a draft enquiry for the animated menu.
+
+The separate food layers in `public/photos/stack.webp`, `napoli.webp` and `grill.webp` are arranged by `components/cinder/Plating.tsx`. The burger sheet has two columns and three rows. The pizza and steak sheets each have two columns and two rows. Layer coordinates are percentages and landing delays are milliseconds. The flame and smoke effect in `components/cinder/heat.ts` stops after each scene.

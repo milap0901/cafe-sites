@@ -7,6 +7,7 @@ import { floor, journey, products } from "@/data/demo";
 import { Arrow } from "./Shared";
 import { useStudio } from "./StudioState";
 import { sampleName, themeStyle, palettes, themes, type Theme } from "@/data/studio";
+import Feature from "./cinder/Feature";
 import Dish from "./Dish";
 import FoodArt from "./FoodArt";
 import MenuBuilder, { BuilderLinks, pizza, gelato } from "./MenuBuilder";
@@ -209,10 +210,11 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
         <div>
           {standalone ? <h1>{title}</h1> : <h2>{title}</h2>}
           <p className="lead">
-            Pick a dish and change the ingredients. This is a demo, so you won’t be charged.
+            Watch a burger come together or make your own pizza or ice cream. All orders are demos.
           </p>
         </div>
       </div>
+      <Feature />
       <BuilderLinks featured open={openBuilder} />
       <div className="demo-actions">
         <button

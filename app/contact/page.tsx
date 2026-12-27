@@ -25,6 +25,7 @@ export default async function Contact({
       </div>
       <ContactForm
         key={selected + choice + from}
+        animated={from === "cinder"}
         includePlan={from === "planner"}
         initial={selected}
         choice={choice}
