@@ -43,3 +43,9 @@ The homepage, Services and /demo share the same browser-only example. Edit the s
 The QR code links to /demo on the current origin. On a phone, use a publicly reachable deployment or a reachable local network URL. Devices have independent state. No orders, notifications, financial transactions or sales records leave the browser. The enquiry links preselect a service in the contact form. The guest must still review and send the message.
 
 For a manual check, compare Before and After, switch categories, adjust the basket and send it to the kitchen. Tick all lines to enable the waiter alert. Serve, split the bill and check the owner view matches the order total. Test Reset, Play tour and Stop tour with reduced motion as well.
+
+### Custom pizzas and gelato cups
+
+In the redesigned menu, select **Pizza** or **Gelato**. Tap the pizza box to toggle the lid. Choose a size and optional toppings, or add up to three gelato scoops, a sauce and finishing touches. Repeated flavours are allowed. Select a scoop in the list to remove it. **Surprise me** generates a combination, and **Clear** restores a plain pizza or empty cup.
+
+Each custom line retains its own recipe. Edit a line to update all copies of that configuration or add another combination separately. The kitchen ticket and itemised bill use the same recipe and price as the menu. Resetting or refreshing clears the sample order. Edit names and prices in `data/custom.ts`. The pizza artwork uses the topping order in that file. Keep its indices aligned with `components/FoodArt.tsx` when changing ingredients.

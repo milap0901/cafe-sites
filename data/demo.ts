@@ -9,7 +9,7 @@ export const journey = [
   {
     title: "Menu redesign",
     short: "Menu",
-    copy: "Compare the paper menu with a mobile version. Filter the choices, change quantities and send a sample order from table 4.",
+    copy: "Open a pizza box and pick your toppings, or stack gelato scoops with sauce and a cherry. Watch the price change, then send your order from table 4.",
   },
   {
     title: "Kitchen screen",

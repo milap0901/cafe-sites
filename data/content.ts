@@ -31,7 +31,7 @@ export const services = [
   ],
   [
     "Menu redesign & QR ordering",
-    "We redesign your printed menu for phones. Guests scan a table code, browse food and coffee, check ingredients and order straight from their seats.",
+    "We redesign your printed menu for phones. Guests scan a table code, build a pizza or gelato cup, see the price of each extra and order from their seats.",
   ],
   [
     "Bookings & ordering",

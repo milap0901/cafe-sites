@@ -6,6 +6,9 @@ import { QRCodeSVG } from "qrcode.react";
 import { floor, journey, products } from "@/data/demo";
 import { Arrow, Star } from "./Shared";
 import Dish from "./Dish";
+import FoodArt from "./FoodArt";
+import MenuBuilder, { BuilderLinks } from "./MenuBuilder";
+import { describe, type Recipe, sizes, flavours } from "@/data/custom";
 import "./demo.css";
 
 const money = (n: number) => "₹" + n.toLocaleString("en-IN");
@@ -18,14 +21,42 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
   const [view, setView] = useState<"before" | "after" | "qr">("after");
   const [group, setGroup] = useState("All");
   const [qty, setQty] = useState(sample);
+  const [custom, setCustom] = useState<{ recipe: Recipe; count: number }[]>([]);
+  const [builder, setBuilder] = useState<{ recipe: Recipe; index?: number } | null>(null);
   const [done, setDone] = useState<number[]>([]);
   const [guests, setGuests] = useState(1);
   const [watch, setWatch] = useState(false);
   const [table, setTable] = useState(3);
   const [address, setAddress] = useState("");
   const stage = useRef<HTMLDivElement>(null);
-  const items = products.map((p, i) => ({ ...p, id: i, count: qty[i] })).filter((p) => p.count);
-  const count = qty.reduce((a, b) => a + b, 0);
+  const configured = custom.map(({ recipe, count }, i) => ({
+    ...describe(recipe),
+    id: products.length + i,
+    count,
+  }));
+  const items = [
+    ...products.map((p, i) => ({ ...p, id: i, count: qty[i] })).filter((p) => p.count),
+    ...configured,
+  ];
+  const count = items.reduce((sum, item) => sum + item.count, 0);
+  function saveRecipe(recipe: Recipe) {
+    if (!builder) return;
+    const index = builder.index;
+    setCustom((old) =>
+      index === undefined
+        ? [...old, { recipe, count: 1 }]
+        : old.map((p, i) => (i === index ? { ...p, recipe } : p)),
+    );
+    setBuilder(null);
+    setGroup("All");
+  }
+  function adjustRecipe(index: number, delta: number) {
+    setCustom((old) =>
+      old
+        .map((p, i) => (i === index ? { ...p, count: Math.min(9, p.count + delta) } : p))
+        .filter((p) => p.count > 0),
+    );
+  }
   const total = items.reduce((s, p) => s + p.count * p.price, 0);
   const ready = done.length === items.length;
   const paid = orderStage === 4;
@@ -49,6 +80,8 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
   }
   function reset() {
     select(0);
+    setCustom([]);
+    setBuilder(null);
     setGroup("All");
     setQty(sample);
   }
@@ -98,6 +131,14 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
       <Arrow angle={0} />
     </button>
   );
+  function itemLabel(item: (typeof items)[number]) {
+    return (
+      <span className="recipe-info">
+        {item.count} × {item.name}
+        {"recipe" in item && <small className="recipe-detail">{item.detail}</small>}
+      </span>
+    );
+  }
   const title = (
     <>
       One order, <em>start to finish.</em>
@@ -183,6 +224,19 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                           ))}
                       </div>
                     ))}
+                    <div>
+                      <strong>Make your own</strong>
+                      <div>
+                        Pizza
+                        <i />
+                        from {money(sizes[0].price)}
+                      </div>
+                      <div>
+                        Gelato
+                        <i />
+                        from {money(flavours[0].price)}
+                      </div>
+                    </div>
                     <small>Ask staff about ingredients</small>
                     <button onClick={() => setView("after")}>
                       See the redesign <Arrow angle={0} />
@@ -215,6 +269,51 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                       <b>Ember &amp; Oak</b>
                       <span>Table 04</span>
                     </div>
+                    <BuilderLinks
+                      open={(r) =>
+                        setBuilder({
+                          recipe:
+                            r.kind === "Gelato" ? { kind: "Gelato", scoops: [0], sauce: 0, extras: [] } : r,
+                        })
+                      }
+                    />
+                    {configured.length > 0 && (
+                      <div className="custom-lines" aria-label="Custom items">
+                        {configured.map((line, i) => (
+                          <div key={line.id} className="custom-row">
+                            <button
+                              aria-label={`Edit ${line.name} ${i + 1}`}
+                              onClick={() => setBuilder({ recipe: line.recipe, index: i })}
+                            >
+                              <FoodArt recipe={line.recipe} />
+                              <span>
+                                <b>
+                                  {line.name} · {money(line.price * line.count)}
+                                </b>{" "}
+                                <u>Edit</u>
+                                <small>{line.detail}</small>
+                              </span>
+                            </button>
+                            <div className="adjust">
+                              <button
+                                aria-label={`Remove one ${line.name} ${i + 1}`}
+                                onClick={() => adjustRecipe(i, -1)}
+                              >
+                                −
+                              </button>
+                              <span key={line.count}>{line.count}</span>
+                              <button
+                                aria-label={`Add one ${line.name} ${i + 1}`}
+                                disabled={line.count >= 9}
+                                onClick={() => adjustRecipe(i, 1)}
+                              >
+                                +
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     <div className="filter" role="group" aria-label="Menu category">
                       {groups.map((g) => (
                         <button key={g} onClick={() => setGroup(g)} aria-pressed={group === g}>
@@ -276,8 +375,14 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                         )
                       }
                     >
-                      <Dish art={p.art} />
-                      {p.count} × {p.name}
+                      {"art" in p ? (
+                        <Dish art={p.art} />
+                      ) : (
+                        <div className="mini">
+                          <FoodArt recipe={p.recipe} />
+                        </div>
+                      )}
+                      {itemLabel(p)}
                       <span>{done.includes(p.id) ? "✓" : ""}</span>
                     </button>
                   ))}
@@ -326,7 +431,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                 </div>
                 {items.map((p) => (
                   <p key={p.id}>
-                    {p.count} × {p.name} <strong>{money(p.count * p.price)}</strong>
+                    {itemLabel(p)} <strong>{money(p.count * p.price)}</strong>
                   </p>
                 ))}
                 <p className="bill-total">
@@ -390,6 +495,14 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
           </div>
           <small className="fiction">Sample café · No real orders or payments</small>
         </div>
+        {builder && (
+          <MenuBuilder
+            initial={builder.recipe}
+            editing={builder.index !== undefined}
+            onClose={() => setBuilder(null)}
+            onSave={saveRecipe}
+          />
+        )}
       </div>
     </section>
   );

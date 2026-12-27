@@ -438,7 +438,7 @@
   border-top: 1px dashed var(--line);
   animation: serve 0.5s var(--motion) both;
 }
-.prep button span {
+.prep button > span:last-child {
   border: 1px solid var(--line);
   border-radius: 9px;
   width: 30px;
@@ -447,7 +447,7 @@
   display: grid;
   place-items: center;
 }
-.prep button[aria-pressed="true"] span {
+.prep button[aria-pressed="true"] > span:last-child {
   background: var(--mint);
   color: white;
   animation: bounceIn 0.4s var(--motion);
