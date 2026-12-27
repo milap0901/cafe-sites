@@ -7,30 +7,16 @@ export const products = [
 ] as const;
 export const journey = [
   {
-    title: "Menu redesign",
-    short: "Menu",
-    copy: "Drag toppings onto a pizza and bake it, or swipe through gelato flavours and stack your scoops. Watch the price change, then send your order from table 4.",
+    title: "Sample order",
+    copy: "We’ve added a coffee and cookie as an example. Change the items or send them to the demo kitchen.",
   },
+  { title: "Prepare the order", copy: "Tap each item when it’s ready. Then alert the waiter." },
   {
-    title: "Kitchen screen",
-    short: "Kitchen",
-    copy: "The kitchen gets a ticket with the table number and exact quantities. Tick off each item as you prepare it.",
+    title: "Serve the table",
+    copy: "The waiter sees which table to serve. Open the bill when the guests are ready.",
   },
-  {
-    title: "Waiter alert",
-    short: "Service",
-    copy: "A ready alert shows the server which order to collect and where to take it. Follow the route to table 4.",
-  },
-  {
-    title: "Itemised bill",
-    short: "Bill",
-    copy: "The bill uses the same items and prices the guest chose. Try splitting it between friends, then mark the sample bill paid.",
-  },
-  {
-    title: "Owner dashboard",
-    short: "Owner",
-    copy: "See which tables are waiting, which dishes are ready and how much this order added to sales. Tap a table for its status.",
-  },
+  { title: "Check the bill", copy: "Split the total if you like, then mark the sample bill as paid." },
+  { title: "See your sales", copy: "Your sample sale appears here. Tap any table to check its status." },
 ];
 export const floor = [
   "Dining",

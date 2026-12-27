@@ -1,18 +1,11 @@
 import Planner from "./Planner";
 import Link from "next/link";
 import { packages } from "@/data/content";
-import { Arrow, Star } from "./Shared";
+import { Arrow } from "./Shared";
 export default function Packages() {
   return (
-    <section className="tint">
+    <section className="tint package-section" aria-label="Website packages">
       <div className="wrap block">
-        <p className="tag">
-          <Star />
-          Website packages
-        </p>
-        <h2>
-          Find <em>your fit.</em>
-        </h2>
         <div className="packages">
           {packages.map((p) => (
             <article key={p.name} className={`reveal package ${p.featured ? "featured" : ""}`}>
@@ -33,7 +26,10 @@ export default function Packages() {
             </article>
           ))}
         </div>
-        <Planner />
+        <details className="plan-options">
+          <summary>Help me choose a package</summary>
+          <Planner />
+        </details>
       </div>
     </section>
   );

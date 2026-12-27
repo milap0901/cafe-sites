@@ -7,10 +7,10 @@ export default function Footer() {
       <div className="wrap">
         <div className="invite">
           <h2>
-            Let’s talk <em>coffee.</em>
+            Want this for <em>your café?</em>
           </h2>
           <Link className="btn" href="/contact">
-            Start a project <Arrow />
+            Get a quote <Arrow />
           </Link>
         </div>
         <div className="links">
@@ -21,6 +21,7 @@ export default function Footer() {
                 {n.label}
               </Link>
             ))}
+            <Link href="/about">About us</Link>
           </div>
           <div>
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

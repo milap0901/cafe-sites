@@ -20,9 +20,9 @@ export default function OpengraphImage() {
       }}
     >
       <div style={{ fontSize: 44, color: "#ff783e", marginBottom: 24 }}>CafeSites</div>
-      <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>Websites for coffee people.</div>
+      <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>Websites for your café.</div>
       <div style={{ fontSize: 34, color: "#b3a496", marginTop: 32 }}>
-        Websites for cafés, bakeries and coffee roasters
+        QR menus, bookings and online orders
       </div>
     </div>,
     size,

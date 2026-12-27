@@ -291,7 +291,7 @@ nav a:hover:after {
 }
 .hero {
   padding-block: clamp(28px, 3.1vw, 52px) clamp(50px, 5.6vw, 96px);
-  min-height: min(76svh, 57vw, 916px);
+  min-height: min(68svh, 54vw, 850px);
 }
 .pitch {
   position: relative;
@@ -407,40 +407,6 @@ nav a:hover:after {
   bottom: 12%;
   width: 74%;
 }
-.ticker {
-  overflow: hidden;
-  background: var(--ink);
-  color: var(--paper);
-  display: flex;
-  padding-block: clamp(20px, 2vw, 34px);
-}
-.ticker div {
-  display: flex;
-  flex: none;
-  animation: roll 40s linear infinite;
-}
-.ticker span {
-  display: flex;
-  align-items: center;
-  font-size: clamp(25px, 2.3vw, 38px);
-  line-height: 1.2;
-  letter-spacing: -0.045em;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.ticker .star {
-  margin-inline: 3.5vw;
-  width: 1.02em;
-  height: 1.02em;
-}
-.ticker:hover div {
-  animation-play-state: paused;
-}
-@keyframes roll {
-  to {
-    transform: translateX(-100%);
-  }
-}
 @keyframes shadow {
   to {
     scale: 0.92;
@@ -464,7 +430,7 @@ nav a:hover:after {
 .pitch .lead,
 .pitch .actions,
 .intro h1,
-details[open] p {
+details[open] > p {
   animation: rise 0.62s cubic-bezier(0.22, 0.75, 0.25, 1) both;
 }
 .pitch h1 {
@@ -487,7 +453,7 @@ details[open] p {
   }
 }
 .intro {
-  padding-block: clamp(54px, 6vw, 95px);
+  padding-block: clamp(30px, 4vw, 68px);
 }
 .intro h1 {
   margin-top: 24px;
@@ -672,7 +638,7 @@ details[open] p {
 }
 .full p:not(.meta),
 .rows p,
-details p {
+details > p {
   font-size: clamp(16px, 1.24vw, 20px);
 }
 .study {
@@ -772,10 +738,10 @@ summary:after {
   color: var(--accent);
   transition: transform 0.2s;
 }
-details[open] summary:after {
+details[open] > summary:after {
   transform: rotate(45deg);
 }
-details p {
+details > p {
   max-width: 66ch;
   padding-bottom: 32px;
 }
@@ -799,11 +765,6 @@ form {
   padding: clamp(24px, 3vw, 52px);
   border-radius: 24px;
   gap: 22px;
-}
-.fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
 }
 label,
 legend {
@@ -830,40 +791,6 @@ textarea {
 }
 fieldset {
   min-width: 0;
-}
-.checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-.checks label {
-  position: relative;
-  cursor: pointer;
-}
-.checks span {
-  display: block;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 10px 15px;
-  border: 1px solid var(--line);
-  border-radius: 40px;
-}
-.checks input {
-  position: absolute;
-  opacity: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  cursor: pointer;
-}
-.checks input:checked + span {
-  background: var(--ink);
-  color: white;
-}
-.checks input:focus-visible + span {
-  outline: 3px solid #19759a;
-  outline-offset: 2px;
 }
 .hint {
   font-size: 14px;
@@ -1116,25 +1043,16 @@ footer img {
     padding-inline: 20px;
   }
   .cup {
-    width: min(104%, 490px);
+    width: min(91%, 375px);
     margin: 10px 0 0;
     align-self: center;
   }
   .about .intro {
     padding: 0;
   }
-  .ticker {
-    padding-block: 17px;
-  }
-  .ticker span {
-    font-size: 23px;
-  }
-  .ticker .star {
-    margin-inline: 23px;
-  }
   .portfolio {
     grid-template-columns: 1fr;
-    gap: 44px;
+    gap: 22px;
   }
   .full .project,
   .full .project:nth-child(even) {
@@ -1218,13 +1136,6 @@ footer img {
   .package .btn {
     width: 100%;
   }
-  .fields {
-    grid-template-columns: 1fr;
-  }
-  .checks span {
-    font-size: 13px;
-    padding: 10px 12px;
-  }
   form {
     padding: 22px 18px;
   }
@@ -1292,9 +1203,6 @@ footer img {
     stroke-dasharray: 220;
     animation: draw-arrow 1.1s ease-out 0.4s both;
   }
-  .ticker .star {
-    animation: turn 12s linear infinite;
-  }
   .bar nav a {
     animation: rise 0.48s ease-out both;
   }
@@ -1306,12 +1214,6 @@ footer img {
   }
   .bar nav a:nth-child(4) {
     animation-delay: 0.135s;
-  }
-  .bar nav a:nth-child(5) {
-    animation-delay: 0.18s;
-  }
-  .checks input:checked + span {
-    animation: select-chip 0.42s ease-out;
   }
   @supports (animation-timeline: view()) {
     .tag .star {
@@ -1397,11 +1299,6 @@ footer img {
     rotate: 2deg;
   }
 }
-@keyframes select-chip {
-  40% {
-    scale: 1.06;
-  }
-}
 @media (min-width: 761px) and (max-width: 970px) {
   .bar nav {
     left: 52%;
@@ -1415,5 +1312,108 @@ footer img {
   }
   .brand {
     font-size: 24px;
+  }
+}
+
+nav a {
+  white-space: nowrap;
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  nav {
+    gap: 16px;
+    position: static;
+    transform: none;
+  }
+}
+.package-section .block {
+  padding-block: clamp(36px, 4vw, 64px);
+}
+.plan-options,
+.more-services {
+  margin-top: 38px;
+}
+.plan-options .planner {
+  margin-top: 0;
+  padding: 24px 0 38px;
+  border-top: 0;
+}
+.costs summary {
+  font-size: 17px;
+  padding: 12px 0;
+}
+.costs .hint {
+  font-size: 14px;
+}
+.more-services .textlink {
+  margin: 20px 0;
+}
+.contact .intro {
+  padding-bottom: 20px;
+}
+.contact form {
+  align-self: start;
+}
+.contact .btn {
+  width: 100%;
+}
+.contact form .hint {
+  margin-top: -12px;
+  text-align: center;
+}
+body:has(.contact) .invite {
+  display: none;
+}
+body:has(.contact) footer {
+  padding-top: 4px;
+}
+body:has(.contact) .links {
+  margin-top: 0;
+  border-top: none;
+}
+@media (max-width: 760px) {
+  .contact .intro .tag {
+    display: none;
+  }
+  .contact .intro h1 {
+    margin-top: 0;
+  }
+  .contact .intro .lead {
+    margin-top: 12px;
+  }
+  .contact {
+    padding-top: 24px;
+    gap: 12px;
+  }
+  .contact .textlink {
+    margin-bottom: 6px;
+  }
+  .contact form {
+    gap: 18px;
+  }
+  .portfolio .project {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .portfolio .project .preview {
+    aspect-ratio: 1;
+  }
+  .portfolio .project .caption h3 {
+    font-size: clamp(21px, 5.8vw, 30px);
+    gap: 6px;
+  }
+  .portfolio .project .meta {
+    margin: 0 0 7px;
+    font-size: 10px;
+  }
+  .portfolio .project .arrow {
+    flex: none;
+  }
+  .sectionHead h2 {
+    margin-top: 0;
+  }
+  .pitch .actions {
+    max-width: 100%;
   }
 }

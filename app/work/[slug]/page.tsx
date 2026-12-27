@@ -20,7 +20,7 @@ export default async function ProjectPage(props: Props) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <>
-      <Intro label={p.kind + (p.concept ? " · Concept design" : "")} title="" accent={p.name}>
+      <Intro label={p.kind + (p.concept ? " · Example" : "")} title="" accent={p.name}>
         {p.short}
       </Intro>
       <article className="wrap bottom study">
@@ -31,17 +31,17 @@ export default async function ProjectPage(props: Props) {
         )}
         <Rows
           items={[
-            ["The brief", p.need],
-            ["The design", p.did],
+            ["What the café needs", p.need],
+            ["How the website helps", p.did],
             ["Key features", p.chips.join(" · ")],
           ]}
         />
         <div className="actions">
           <Link className="btn" href="/contact">
-            Start a similar project <Arrow />
+            Get a quote <Arrow />
           </Link>
           <Link className="textlink" href={`/work/${next.slug}`}>
-            Next project <Arrow angle={0} />
+            Next website <Arrow angle={0} />
           </Link>
         </div>
       </article>

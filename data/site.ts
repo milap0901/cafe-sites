@@ -7,10 +7,9 @@ export const SITE_URL = new URL(
 
 export const NAV = [
   { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-  { href: "/demo", label: "Live demo" },
+  { href: "/demo", label: "Menu demos" },
+  { href: "/work", label: "Websites" },
   { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
 ];
 export const pages = {
   home: {
@@ -19,12 +18,12 @@ export const pages = {
       "Custom websites for cafés, bakeries and roasters. Give guests an easy way to read your menu, find your café and book a table.",
   },
   work: {
-    title: "Our work",
+    title: "Sample café websites",
     description:
       "Explore website concepts for a specialty roaster, a garden bistro and a neighbourhood bakery.",
   },
   demo: {
-    title: "Interactive café demo",
+    title: "Try a pizza or ice cream menu",
     description:
       "Try a café menu redesign, send a sample order to the kitchen, alert the waiter and split the bill.",
   },
@@ -39,8 +38,8 @@ export const pages = {
       "Meet the thinking behind CafeSites and see how we turn your café’s personality into a website your team can run.",
   },
   contact: {
-    title: "Start a project",
-    description: "Share your café website brief by WhatsApp or email. We’ll reply within one working day.",
+    title: "Get a quote",
+    description: "Ask about a website or QR menu by WhatsApp or email. We’ll reply within one working day.",
   },
 };
 export const scene = {

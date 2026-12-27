@@ -58,7 +58,7 @@ export function describe(recipe: Recipe) {
         ...(recipe.sauce ? [sauces[recipe.sauce].name + " sauce"] : []),
       ];
   return {
-    name: recipe.kind,
+    name: pizza ? "Pizza" : "Ice cream",
     detail: [...details, ...picked.map((p) => p.name)].join(" · "),
     price: base + picked.reduce((sum, p) => sum + p.price, 0),
     recipe,

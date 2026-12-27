@@ -143,7 +143,7 @@ export default function Concept({ brand, project = false }: { brand: Identity; p
   return (
     <div className="concept">
       <div className="concept-tools">
-        <span>Interactive concept</span>
+        <span>Sample website</span>
         <button className="size-mode" aria-pressed={phone} onClick={() => setPhone(!phone)}>
           {phone ? "Desktop" : "Phone"} view
         </button>
@@ -166,10 +166,10 @@ export default function Concept({ brand, project = false }: { brand: Identity; p
         onClose={() => setOpen(false)}
       >
         <div className="concept-tools">
-          <span>Concept preview</span>
+          <span>Sample website</span>
           {project && (
             <Link
-              href="/#studio"
+              href="/work#studio"
               onClick={() => {
                 setBrand((current) => ({ ...brand, name: current.name }));
                 dialog.current?.close();

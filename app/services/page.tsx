@@ -1,5 +1,5 @@
 import { Intro, Rows, Star } from "@/components/Shared";
-import CafeDemo from "@/components/CafeDemo";
+import Link from "next/link";
 import Packages from "@/components/Packages";
 import { pages } from "@/data/site";
 import { introductions, services, faqs } from "@/data/content";
@@ -21,18 +21,23 @@ export default function Services() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }}
       />
       <Intro {...introductions.services}>{introductions.services.copy}</Intro>
-      <section aria-label="Services" className="wrap">
-        <Rows items={services} />
-      </section>
-      <CafeDemo />
       <Packages />
+      <section className="wrap more-services" aria-label="Service details">
+        <details className="service-list">
+          <summary>What else can you help with?</summary>
+          <Rows items={services} />
+          <Link className="textlink" href="/demo">
+            Try a menu <span aria-hidden="true">↗</span>
+          </Link>
+        </details>
+      </section>
       <section className="wrap block">
         <p className="tag">
           <Star />
           FAQ
         </p>
         <h2>
-          Before we <em>start.</em>
+          Common <em>questions.</em>
         </h2>
         {faqs.map(([q, a]) => (
           <details key={q}>

@@ -116,7 +116,7 @@ html:has(.builder[open]) {
   z-index: -1;
 }
 .menu-banners button:before {
-  background: linear-gradient(25deg, #200e05e6, transparent 76%);
+  background: linear-gradient(18deg, #200e05f5, transparent 76%);
 }
 .menu-banners img {
   object-fit: cover;
@@ -1140,7 +1140,7 @@ html:has(.builder[open]) {
 .sundae .build-stage[inert] .ice-display .gelato-art {
   width: min(87cqw, 80cqh);
 }
-.standalone .stage .build-links button {
+.demo .stage .build-links button {
   border-radius: 32px;
   display: flex;
   flex-direction: row;
@@ -1151,19 +1151,19 @@ html:has(.builder[open]) {
   color: var(--brand);
   border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
 }
-.standalone .stage .build-links img {
+.demo .stage .build-links img {
   width: 34px;
   height: 34px;
   border-radius: 50%;
 }
-.standalone .stage .build-links span {
+.demo .stage .build-links span {
   position: static;
   background: none;
   color: inherit;
   padding: 0;
   font-size: 0;
 }
-.standalone .stage .build-links strong {
+.demo .stage .build-links strong {
   font-size: 15px;
   letter-spacing: -0.02em;
 }
@@ -1184,10 +1184,10 @@ html:has(.builder[open]) {
   .gelato-picks button {
     padding-inline: 6px;
   }
-  .standalone .stage .build-links button {
+  .demo .stage .build-links button {
     gap: 3px;
   }
-  .standalone .stage .build-links strong {
+  .demo .stage .build-links strong {
     font-size: 13px;
   }
 }
@@ -1204,5 +1204,46 @@ html:has(.builder[open]) {
   }
   .pie-ticket .barcode {
     height: 18px;
+  }
+}
+
+@container (max-width:540px) {
+  .menu-banners {
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+  .menu-banners button {
+    min-height: clamp(145px, 43cqw, 194px);
+    padding: 18px 21px;
+  }
+  .menu-banners span {
+    font-size: 14px;
+  }
+  .menu-banners strong {
+    font-size: 32px;
+    margin-bottom: 4px;
+  }
+  .menu-banners button:before {
+    background: linear-gradient(32deg, #220d04f2, transparent 90%);
+  }
+}
+.pizzeria:is([data-phase="closed"], [data-phase="saved"]) :is(.topping-tray, .pie-ticket) {
+  display: none;
+}
+.pizzeria:is([data-phase="closed"], [data-phase="saved"]) .pizza-worktop {
+  grid-column: 1/-1;
+  grid-row: 1/-1;
+}
+.pizzeria:is([data-phase="closed"], [data-phase="saved"]) .pizza-box {
+  width: min(88cqw, 85cqh, 500px);
+}
+.pizzeria[data-phase="closed"] .pizza-box {
+  transition: width 0.35s;
+}
+
+@media (max-width: 360px) {
+  .flavour-tabs button {
+    font-size: 12px;
+    padding-inline: 2px;
   }
 }

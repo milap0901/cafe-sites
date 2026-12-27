@@ -1,6 +1,6 @@
-import { Intro, Process, Rows, Star } from "@/components/Shared";
+import { Intro, Process } from "@/components/Shared";
 import { pages } from "@/data/site";
-import { introductions, principles } from "@/data/content";
+import { introductions } from "@/data/content";
 import Cup from "@/components/Cup";
 export const metadata = pages.about;
 export default function About() {
@@ -10,19 +10,9 @@ export default function About() {
         <Intro {...introductions.about}>{introductions.about.copy}</Intro>
         <Cup />
       </div>
-      <section className="tint">
-        <div className="wrap block">
-          <p className="tag">
-            <Star />
-            How we think
-          </p>
-          <h2>
-            Built around <em>your day.</em>
-          </h2>
-          <Rows items={principles} />
-        </div>
-      </section>
-      <Process />
+      <div className="tint">
+        <Process />
+      </div>
     </>
   );
 }

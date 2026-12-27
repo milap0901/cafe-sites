@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { Arrow, Star, Process } from "@/components/Shared";
+import { Arrow } from "@/components/Shared";
 import CafeDemo from "@/components/CafeDemo";
-import Studio from "@/components/Studio";
 import Cup from "@/components/Cup";
-import { audiences, hero } from "@/data/content";
-import Packages from "@/components/Packages";
+import { hero } from "@/data/content";
 import Portfolio from "@/components/Portfolio";
+import { WHATSAPP_NUMBER } from "@/data/site";
+import HomeAnchors from "@/components/HomeAnchors";
 
 export default function Home() {
   return (
     <>
+      <HomeAnchors />
       <section className="hero wrap">
         <div className="pitch">
           <p className="tag">
@@ -23,47 +24,30 @@ export default function Home() {
           </h1>
           <p className="lead">{hero.intro}</p>
           <div className="actions">
-            <Link href="#studio" className="btn primary">
-              Preview my café <Arrow angle={90} />
-            </Link>
-            <Link href="#demo" className="textlink">
-              Try the demo <Arrow angle={90} />
-            </Link>
+            <a href="#demo" className="btn primary">
+              Try a menu <Arrow angle={90} />
+            </a>
+            <a href={`https://wa.me/${WHATSAPP_NUMBER}`} className="textlink">
+              WhatsApp us <Arrow />
+            </a>
           </div>
         </div>
         <Cup />
       </section>
-      <div className="ticker">
-        {[0, 1].map((i) => (
-          <div key={i} aria-hidden={i === 1}>
-            {audiences.map((x) => (
-              <span key={x}>
-                <Star />
-                {x}
-              </span>
-            ))}
-          </div>
-        ))}
+      <div className="tint">
+        <CafeDemo />
       </div>
-      <Studio />
-      <CafeDemo />
-      <section className="wrap bottom" id="work">
-        <p className="tag">
-          <Star />
-          Selected work
-        </p>
+      <section className="wrap block" id="work">
         <div className="sectionHead">
           <h2>
-            Fresh from <em>the studio.</em>
+            Sample <em>websites.</em>
           </h2>
-          <Link className="textlink" href="/work">
-            All projects <Arrow />
+          <Link className="textlink" href="/work#studio">
+            Try your café name <Arrow />
           </Link>
         </div>
         <Portfolio />
       </section>
-      <Packages />
-      <Process />
     </>
   );
 }

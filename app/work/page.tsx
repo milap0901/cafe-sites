@@ -1,19 +1,22 @@
 import { introductions } from "@/data/content";
-import { Intro } from "@/components/Shared";
-import Link from "next/link";
+import { Intro, Arrow } from "@/components/Shared";
 import Portfolio from "@/components/Portfolio";
+import Studio from "@/components/Studio";
 import { pages } from "@/data/site";
 export const metadata = pages.work;
 export default function Work() {
   return (
     <>
       <Intro {...introductions.work}>{introductions.work.copy}</Intro>
-      <section aria-label="Projects" className="wrap bottom">
-        <Portfolio full />
-        <Link className="btn" style={{ marginTop: 48 }} href="/demo">
-          Try the menu and kitchen demo ↗
-        </Link>
+      <section aria-label="Sample websites" className="wrap bottom">
+        <Portfolio />
+        <a className="textlink" style={{ marginTop: 32 }} href="#studio">
+          Try your café name and colours <Arrow angle={90} />
+        </a>
       </section>
+      <div className="tint bottom">
+        <Studio />
+      </div>
     </>
   );
 }

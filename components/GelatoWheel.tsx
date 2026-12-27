@@ -1,9 +1,9 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { type Recipe, flavours, sauces, extras, vessels } from "@/data/custom";
 import FoodArt, { Piece } from "./FoodArt";
 
 type Gelato = Extract<Recipe, { kind: "Gelato" }>;
-const groups = ["Base", "Flavours", "Sauce", "Toppings"];
+const groups = ["Cup or cone", "Flavours", "Sauce", "Toppings"];
 const choices = [vessels, flavours, sauces.slice(1), extras].flatMap((items, group) =>
   items.map((item, i) => ({ ...item, group, i })),
 );
@@ -28,7 +28,15 @@ function Icon({ choice: { group, i } }: { choice: Choice }) {
 
 export default function GelatoWheel({ recipe, change }: { recipe: Gelato; change: (r: Gelato) => void }) {
   const rail = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(vessels.length);
+  useEffect(() => {
+    // Begin at the first scoop. The standard cup is already included.
+    const frame = requestAnimationFrame(() => {
+      const el = rail.current!;
+      el.scrollTop = vessels.length * el.querySelector("button")!.offsetHeight;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const current = choices[index];
   const { vessel, scoops, sauce, extras: added } = recipe;
   const full = scoops.length === 3;
@@ -69,7 +77,7 @@ export default function GelatoWheel({ recipe, change }: { recipe: Gelato; change
   const blocked = current.group === 1 && full && !selected;
   return (
     <>
-      <div role="group" className="flavour-tabs" aria-label="Gelato options">
+      <div role="group" className="flavour-tabs" aria-label="Ice cream options">
         {groups.map((g, n) => (
           <button
             key={g}
@@ -127,11 +135,11 @@ export default function GelatoWheel({ recipe, change }: { recipe: Gelato; change
             <span>
               {current.price ? "₹" + current.price : "Included"}
               {minus
-                ? " · Tap to remove"
+                ? " · Tap − to remove"
                 : blocked
                   ? " · Remove a scoop first"
                   : current.group === 1 && selected
-                    ? " · Tap for another"
+                    ? " · Tap + for another"
                     : ""}
             </span>
           </div>
@@ -147,7 +155,7 @@ export default function GelatoWheel({ recipe, change }: { recipe: Gelato; change
           </button>
         </div>
         <div className="gelato-picks" aria-live="polite">
-          {!scoops.length && <span>Swipe the wheel and tap a flavour to add it.</span>}
+          {!scoops.length && <span>Tap a flavour or press + to add a scoop.</span>}
           {scoops.map((f, n) => (
             <button
               key={n}

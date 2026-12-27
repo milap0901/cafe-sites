@@ -60,7 +60,7 @@ export default function Header() {
           ))}
         </nav>
         <Link className="btn small" href="/contact">
-          Let’s talk <Arrow />
+          Get a quote <Arrow />
         </Link>
       </div>
     </header>

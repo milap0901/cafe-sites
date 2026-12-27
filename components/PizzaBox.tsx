@@ -44,7 +44,7 @@ export default function PizzaBox({
   return (
     <div className="pizzeria" data-phase={phase}>
       <div className="topping-tray">
-        <h3>Make it yours</h3>
+        <h3>Choose toppings</h3>
         <div>
           {[6, 0, 3, 1, 2, 5, 4].map((i) => (
             <button
@@ -150,7 +150,9 @@ export default function PizzaBox({
               ? "Baking your pizza…"
               : phase === "saved"
                 ? "Ready to serve"
-                : "Tap a topping or drag it onto the pizza."}
+                : closed
+                  ? "Open the box to start."
+                  : "Tap a topping to add or remove it."}
         </small>
         <i className="barcode" />
       </div>

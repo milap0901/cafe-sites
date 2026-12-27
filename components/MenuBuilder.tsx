@@ -30,7 +30,7 @@ export function BuilderLinks({ open, featured = false }: { open: (r: Recipe) => 
         <button
           key={r.kind}
           onClick={() => open(r)}
-          aria-label={"Build your own " + r.kind.toLowerCase()}
+          aria-label={i ? "Make an ice cream" : "Make a pizza"}
           aria-haspopup="dialog"
         >
           <img
@@ -41,8 +41,8 @@ export function BuilderLinks({ open, featured = false }: { open: (r: Recipe) => 
             alt=""
           />
           <span>
-            {featured ? (i ? "Swipe to stack scoops" : "Drag, top & bake") : "Build your own"}
-            <strong>{r.kind} ↗</strong>
+            <strong>{i ? "Ice cream" : "Pizza"} ↗</strong>
+            {featured && (i ? "Pick your flavours" : "Choose your toppings")}
           </span>
         </button>
       ))}
@@ -174,8 +174,8 @@ export default function MenuBuilder({ initial, editing, onSave, onClose, onView 
                 ? "Order updated"
                 : "Added to order"
               : pie
-                ? "Build your pizza"
-                : "Build your gelato"}
+                ? "Make your pizza"
+                : "Make your ice cream"}
           </h2>
           {!saved && (
             <button disabled={baking} onClick={() => change(surprise(recipe.kind))}>
@@ -194,7 +194,7 @@ export default function MenuBuilder({ initial, editing, onSave, onClose, onView 
           {saved ? (
             <div className="saved-order">
               <span role="status">
-                ✓ {item.name} · ₹{item.price} {editing ? "updated" : "added"}
+                ✓ {pie ? "Pizza" : "Ice cream"} · ₹{item.price} {editing ? "updated" : "added"}
               </span>
               {!editing && (
                 <button
@@ -221,10 +221,12 @@ export default function MenuBuilder({ initial, editing, onSave, onClose, onView 
                       ? "Bake pizza"
                       : editing
                         ? "Save changes"
-                        : "Add to order"}
+                        : !active
+                          ? "Choose a flavour first"
+                          : "Add to order"}
               </span>
               <b aria-live="polite" key={item.price}>
-                ₹{active ? item.price : 0} →
+                {active ? `₹${item.price} →` : ""}
               </b>
             </button>
           )}

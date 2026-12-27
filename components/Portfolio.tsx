@@ -48,7 +48,7 @@ export default function Portfolio({ full = false }: { full?: boolean }) {
           <div className="caption">
             <p className="meta">
               {p.kind}
-              {p.concept ? " · Concept" : ""}
+              {p.concept ? " · Example" : ""}
             </p>
             <h3>
               {p.name}

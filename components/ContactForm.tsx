@@ -32,14 +32,11 @@ export default function ContactForm({
     const d = new FormData(event.currentTarget);
     const field = (key: string) => String(d.get(key) || "").trim();
     const text = [
-      "Hi CafeSites, I’d like to discuss a project.",
+      "Hi CafeSites, could I get a quote for my café?",
       "",
-      `Name: ${field("name")}`,
       `Café: ${field("cafe")}`,
-      field("city") && `City: ${field("city")}`,
-      field("site") && `Website: ${field("site")}`,
-      `Package: ${field("package") || "Please advise"}`,
-      `Looking for: ${d.getAll("need").join(", ") || "Please advise"}`,
+      field("package") && `Package: ${field("package")}`,
+      field("need") && `Looking for: ${field("need")}`,
       field("message"),
     ]
       .filter(Boolean)
@@ -50,66 +47,52 @@ export default function ContactForm({
   }
   return (
     <form onSubmit={submit} onChange={() => setDraft("")}>
-      <div className="fields">
-        <label>
-          Your name *<input name="name" required pattern=".*\S.*" maxLength={80} autoComplete="name" />
-        </label>
-        <label>
-          Café name *
-          <input
-            name="cafe"
-            defaultValue={brand.name}
-            required
-            pattern=".*\S.*"
-            maxLength={100}
-            autoComplete="organization"
-          />
-        </label>
-        <label>
-          City
-          <input name="city" maxLength={70} autoComplete="address-level2" />
-        </label>
-        <label>
-          Current website
-          <input type="url" name="site" maxLength={250} placeholder="https://" />
-        </label>
-      </div>
       <label>
-        Website package
-        <select name="package" defaultValue={initial}>
+        Café name
+        <input
+          name="cafe"
+          defaultValue={brand.name}
+          required
+          pattern=".*\S.*"
+          maxLength={100}
+          autoComplete="organization"
+          placeholder="Your café or business name"
+        />
+      </label>
+      <label>
+        What do you need?
+        <select name="need" defaultValue={choice}>
           <option value="">Help me choose</option>
-          {packages.map((p) => (
-            <option key={p.name}>{p.name}</option>
+          {needs.map((n) => (
+            <option key={n}>{n}</option>
           ))}
         </select>
       </label>
-      <fieldset>
-        <legend>What do you need?</legend>
-        <div className="checks">
-          {needs.map((n) => (
-            <label key={n}>
-              <input type="checkbox" name="need" value={n} defaultChecked={n === choice} />
-              <span>{n}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {initial && (
+        <label>
+          Website package
+          <select name="package" defaultValue={initial}>
+            <option value="">Help me choose</option>
+            {packages.map((p) => (
+              <option key={p.name}>{p.name}</option>
+            ))}
+          </select>
+        </label>
+      )}
       <label>
-        Anything else?
+        Message (optional)
         <textarea
           name="message"
           defaultValue={notes}
           maxLength={600}
-          rows={3}
-          placeholder="Your goals, launch date or questions…"
+          rows={includePlan ? 5 : 2}
+          placeholder="For example, I’d like a QR menu for my tables."
         />
       </label>
-      <p className="hint">
-        Required fields are marked *. You can review the draft in WhatsApp before sending.
-      </p>
       <button type="submit" className="btn">
         Continue to WhatsApp <Arrow />
       </button>
+      <p className="hint">Review your message in WhatsApp before sending.</p>
       {draft && (
         <p role="status">
           If WhatsApp didn’t open, <a href={whatsapp + draft}>open your draft</a> or{" "}

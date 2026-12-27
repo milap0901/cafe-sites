@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { floor, journey, products } from "@/data/demo";
-import { Arrow, Star } from "./Shared";
+import { Arrow } from "./Shared";
 import { useStudio } from "./StudioState";
 import { sampleName, themeStyle, palettes, themes, type Theme } from "@/data/studio";
 import Dish from "./Dish";
@@ -20,6 +20,9 @@ const groups = ["All", "Coffee", "Food"];
 export default function CafeDemo({ standalone = false }: { standalone?: boolean }) {
   const { brand, setBrand } = useStudio();
   const titleName = sampleName(brand);
+  const [expanded, setExpanded] = useState(false);
+  const [moreFood, setMoreFood] = useState(false);
+  const order = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
   const [orderStage, setOrderStage] = useState(0);
   const [view, setView] = useState<"before" | "after" | "qr">("after");
@@ -47,6 +50,8 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
     if (!builder) return;
     // The untouched starter basket is for the guided tour. Preserve any manual edits.
     if (qty === sample && !custom.length) setQty(products.map(() => 0));
+    setExpanded(true);
+    setMoreFood(false);
     const index = builder.index;
     setCustom((old) =>
       index === undefined
@@ -92,6 +97,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
     const theme = params.get("style") as Theme;
     const palette = Number(params.get("colour"));
     if (Object.hasOwn(themes, theme) && Number.isInteger(palette) && palettes[palette]) {
+      if (!new URLSearchParams(location.search).has("menu")) setExpanded(true);
       setBrand({ theme, palette, name: (params.get("preview") || "").slice(0, 38) });
     }
   }, [setBrand]);
@@ -122,12 +128,21 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
     setBuilder(null);
     setGroup("All");
     setQty(sample);
+    setMoreFood(false);
+  }
+  function showOrder() {
+    setExpanded(true);
+    requestAnimationFrame(() => {
+      order.current?.focus({ preventScroll: true });
+      order.current?.scrollIntoView({ block: "start" });
+    });
   }
   function play() {
-    reset();
+    select(0);
+    if (!count) setQty(sample);
     stage.current?.scrollIntoView({ block: "center" });
     setWatch(true);
-    setView("before");
+    setView(custom.length ? "after" : "before");
   }
   // Keep manual navigation and the guided tour on the same ticket.
   useEffect(() => {
@@ -163,9 +178,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
   function next() {
     if (step === 3) setOrderStage(4);
     select(step + 1);
-    if (stage.current && stage.current.getBoundingClientRect().top < -50) {
-      requestAnimationFrame(() => stage.current?.scrollIntoView({ block: "start" }));
-    }
+    showOrder();
   }
   const action = (label: string, disabled = false) => (
     <button className="send" disabled={disabled} onClick={next}>
@@ -183,7 +196,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
   }
   const title = (
     <>
-      One order, <em>start to finish.</em>
+      Try a <em>sample menu.</em>
     </>
   );
   return (
@@ -194,41 +207,71 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
     >
       <div className="demo-heading">
         <div>
-          <p className="tag">
-            <Star />
-            Interactive café demo
-          </p>
           {standalone ? <h1>{title}</h1> : <h2>{title}</h2>}
-        </div>
-        <div className="tour-controls">
-          <button className="btn small" onClick={() => (watch ? setWatch(false) : play())}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d={watch ? "M3 2h4v12H3zM10 2h4v12h-4z" : "M3 1 15 8 3 15Z"} />
-            </svg>
-            {watch ? "Stop tour" : "Play tour"}
-          </button>
-          <button className="reset" onClick={reset}>
-            Reset
-          </button>
+          <p className="lead">
+            Pick a dish and change the ingredients. This is a demo, so you won’t be charged.
+          </p>
         </div>
       </div>
-      {standalone && <BuilderLinks featured open={openBuilder} />}
-      <div className="demo-grid">
-        <div className="stops" role="group" aria-label="Jump to an example">
-          {journey.map((s, i) => (
-            <button key={s.title} className="stop" aria-pressed={step === i} onClick={() => select(i)}>
-              <span className="stop-no">0{i + 1}</span>
-              <span className="long">{s.title}</span>
-              <span className="short">{s.short}</span>
-              <Arrow angle={0} />
-            </button>
-          ))}
-          <p className="explain" key={step}>
-            {journey[step].copy}
+      <BuilderLinks featured open={openBuilder} />
+      <div className="demo-actions">
+        <button
+          className="textlink"
+          aria-expanded={expanded}
+          aria-controls="order"
+          onClick={() => {
+            if (expanded) {
+              setWatch(false);
+              setExpanded(false);
+            } else showOrder();
+          }}
+        >
+          {expanded ? "Hide order" : custom.length ? "View your order" : "See a sample order"}{" "}
+          <Arrow angle={expanded ? -90 : 90} />
+        </button>
+        <Link href="/contact?need=menu" className="textlink">
+          Get a menu quote <Arrow />
+        </Link>
+      </div>
+      <div id="order" className="demo-grid" hidden={!expanded} ref={order} tabIndex={-1}>
+        <div className="order-guide">
+          <p className="tag">
+            Demo · Step {step + 1} of {journey.length}
           </p>
-          <Link href={`/contact?need=${step === 0 ? "menu" : "ordering"}`} className="textlink">
-            {step === 0 ? "Redesign my menu" : "Plan my ordering system"} <Arrow />
-          </Link>
+          <h3>{step === 0 && custom.length ? "Your order" : journey[step].title}</h3>
+          <p className="explain">
+            {step === 0 && (custom.length || qty !== sample)
+              ? "Check your items, then send the order to the demo kitchen."
+              : journey[step].copy}
+          </p>
+          <div className="tour-controls">
+            {step > 0 && !watch && (
+              <button
+                className="reset"
+                onClick={() => {
+                  select(step - 1);
+                  showOrder();
+                }}
+              >
+                Back
+              </button>
+            )}
+            {(step === 0 || watch) && (
+              <button className="reset" onClick={() => (watch ? setWatch(false) : play())}>
+                {watch ? "Pause tour" : "Watch the steps"}
+              </button>
+            )}
+            {!watch && (
+              <button className="reset" onClick={reset}>
+                Start over
+              </button>
+            )}
+          </div>
+          {step === 4 && (
+            <Link href="/contact?need=ordering" className="textlink">
+              Get a quote for ordering <Arrow />
+            </Link>
+          )}
         </div>
         <div
           ref={stage}
@@ -244,9 +287,9 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
             {step === 0 && (
               <>
                 <div className="modes" role="group" aria-label="Compare menu designs">
-                  {(["before", "after", "qr"] as const).map((mode) => (
+                  {(["after", "before", "qr"] as const).map((mode) => (
                     <button key={mode} aria-pressed={view === mode} onClick={() => setView(mode)}>
-                      {mode === "qr" ? "QR code" : mode === "after" ? "After" : "Before"}
+                      {mode === "qr" ? "QR code" : mode === "after" ? "Menu" : "Paper menu"}
                     </button>
                   ))}
                 </div>
@@ -276,14 +319,14 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                         from {money(sizes[0].price)}
                       </div>
                       <div>
-                        Gelato
+                        Ice cream
                         <i />
                         from {money(flavours[0].price)}
                       </div>
                     </div>
                     <small>Ask staff about ingredients</small>
                     <button onClick={() => setView("after")}>
-                      See the redesign <Arrow angle={0} />
+                      Try the digital menu <Arrow angle={0} />
                     </button>
                   </div>
                 ) : view === "qr" ? (
@@ -353,44 +396,60 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                         ))}
                       </div>
                     )}
-                    <div className="filter" role="group" aria-label="Menu category">
-                      {groups.map((g) => (
-                        <button key={g} onClick={() => setGroup(g)} aria-pressed={group === g}>
-                          {g}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="product-list" key={group}>
-                      {products.map((p, i) =>
-                        group === "All" || group === p.group ? (
-                          <div className="product" key={p.name}>
-                            <Dish art={p.art} />
-                            <div>
-                              <strong>{p.name}</strong>
-                              <small>{p.detail}</small>
-                            </div>
-                            <b>{money(p.price)}</b>
-                            <div className="adjust">
-                              {qty[i] > 0 && (
-                                <>
-                                  <button onClick={() => change(i, -1)} aria-label={`Remove one ${p.name}`}>
-                                    −
+                    {configured.length > 0 && !qty.some(Boolean) && (
+                      <button
+                        className="reset more-food"
+                        aria-expanded={moreFood}
+                        onClick={() => setMoreFood(!moreFood)}
+                      >
+                        {moreFood ? "Hide food and drinks" : "Add food or drinks"}
+                      </button>
+                    )}
+                    {(!configured.length || moreFood || qty.some(Boolean)) && (
+                      <>
+                        <div className="filter" role="group" aria-label="Menu category">
+                          {groups.map((g) => (
+                            <button key={g} onClick={() => setGroup(g)} aria-pressed={group === g}>
+                              {g}
+                            </button>
+                          ))}
+                        </div>
+                        <div className="product-list" key={group}>
+                          {products.map((p, i) =>
+                            group === "All" || group === p.group ? (
+                              <div className="product" key={p.name}>
+                                <Dish art={p.art} />
+                                <div>
+                                  <strong>{p.name}</strong>
+                                  <small>{p.detail}</small>
+                                </div>
+                                <b>{money(p.price)}</b>
+                                <div className="adjust">
+                                  {qty[i] > 0 && (
+                                    <>
+                                      <button
+                                        onClick={() => change(i, -1)}
+                                        aria-label={`Remove one ${p.name}`}
+                                      >
+                                        −
+                                      </button>
+                                      <span key={qty[i]}>{qty[i]}</span>
+                                    </>
+                                  )}
+                                  <button
+                                    disabled={qty[i] >= 9}
+                                    onClick={() => change(i, 1)}
+                                    aria-label={`Add one ${p.name}`}
+                                  >
+                                    +
                                   </button>
-                                  <span key={qty[i]}>{qty[i]}</span>
-                                </>
-                              )}
-                              <button
-                                disabled={qty[i] >= 9}
-                                onClick={() => change(i, 1)}
-                                aria-label={`Add one ${p.name}`}
-                              >
-                                +
-                              </button>
-                            </div>
-                          </div>
-                        ) : null,
-                      )}
-                    </div>
+                                </div>
+                              </div>
+                            ) : null,
+                          )}
+                        </div>
+                      </>
+                    )}
                     {action(count ? `Send to kitchen · ${money(total)}` : "Add an item to start", !count)}
                   </div>
                 )}
@@ -459,7 +518,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                   <img src="/mug.svg" alt="" />
                 </div>
                 <p>{items.map((p) => `${p.count} × ${p.name}`).join(" · ")}</p>
-                {action("Serve & show bill")}
+                {action("Show the bill")}
               </div>
             )}
             {step === 3 && (
@@ -492,7 +551,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                   <strong>{money(Math.floor(total / guests))}</strong>
                 </p>
                 {total % guests > 0 && <small>One guest adds {money(total % guests)} for the balance.</small>}
-                {action("Mark demo bill paid")}
+                {action("Mark sample bill paid")}
               </div>
             )}
             {step === 4 && (
@@ -535,21 +594,19 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
           </div>
           <small className="fiction">Demo only · No real orders or payments</small>
         </div>
-        {builder && (
-          <MenuBuilder
-            initial={builder.recipe}
-            editing={builder.index !== undefined}
-            onClose={closeBuilder}
-            onView={() => {
-              closeBuilder();
-              requestAnimationFrame(() =>
-                stage.current?.querySelector(".custom-lines")?.scrollIntoView({ block: "center" }),
-              );
-            }}
-            onSave={saveRecipe}
-          />
-        )}
       </div>
+      {builder && (
+        <MenuBuilder
+          initial={builder.recipe}
+          editing={builder.index !== undefined}
+          onClose={closeBuilder}
+          onView={() => {
+            closeBuilder();
+            showOrder();
+          }}
+          onSave={saveRecipe}
+        />
+      )}
     </section>
   );
 }

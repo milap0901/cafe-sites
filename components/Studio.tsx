@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { original, palettes, themes, type Theme } from "@/data/studio";
 import Concept from "./Concept";
 import { useStudio } from "./StudioState";
@@ -58,9 +59,9 @@ export default function Studio() {
             </div>
           </fieldset>
           <div className="designer-actions">
-            <a href="#demo" className="textlink">
-              Try my menu <Arrow angle={90} />
-            </a>
+            <Link href="/demo" className="textlink">
+              Try my menu <Arrow />
+            </Link>
             <button
               className="reset"
               onClick={() => {
@@ -70,9 +71,9 @@ export default function Studio() {
               Reset
             </button>
           </div>
-          <a href="#plan" className="studio-plan">
-            Plan a project &amp; budget <Arrow angle={90} />
-          </a>
+          <Link href="/contact" className="studio-plan">
+            Get a quote <Arrow />
+          </Link>
         </div>
         <Concept brand={brand} key={brand.theme} />
       </div>

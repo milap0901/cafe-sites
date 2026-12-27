@@ -659,9 +659,7 @@ html:has(.wide-sample[open]) {
   .stage .tables button {
     min-height: 56px;
   }
-  .demo .stop {
-    min-height: 54px;
-  }
+
   .demo .stage .send {
     min-height: 48px;
   }

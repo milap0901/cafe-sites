@@ -17,7 +17,7 @@ export default async function Contact({
       <div>
         <Intro {...introductions.contact}>{introductions.contact.copy}</Intro>
         <a className="textlink" href={`https://wa.me/${WHATSAPP_NUMBER}`}>
-          WhatsApp +{WHATSAPP_NUMBER} <Arrow />
+          Chat directly on WhatsApp <Arrow />
         </a>
         <a className="textlink" href={`mailto:${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL} <Arrow />
