@@ -808,6 +808,11 @@ footer {
   justify-content: space-between;
   gap: 28px;
 }
+.invite .btn,
+.bar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 .invite h2 {
   font-size: clamp(62px, 7vw, 128px);
   margin: 0;
@@ -996,6 +1001,9 @@ footer img {
     box-shadow: 0 20px 24px #34180012;
   }
   nav.open {
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: grid;
     gap: 0;
     justify-items: start;
@@ -1144,6 +1152,20 @@ footer img {
   }
   h2 {
     font-size: clamp(39px, 10.8vw, 56px);
+  }
+}
+@media (max-width: 350px) {
+  .bar .btn svg {
+    display: none;
+  }
+  .bar .btn {
+    font-size: 13px;
+  }
+  .bar .brand {
+    font-size: 20px;
+  }
+  .bar .toggle {
+    flex-shrink: 0;
   }
 }
 @media (max-width: 385px) {

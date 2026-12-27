@@ -4,10 +4,10 @@
   --rule: #ffe6c930;
   --head: 122px;
   --width: min(88%, 1440px);
-  --tall: calc(100svh - var(--head));
+  --tall: calc(100dvh - var(--head));
   background: #100b08;
   color: var(--cream);
-  min-height: 100svh;
+  min-height: 100dvh;
 }
 .restaurant :focus-visible {
   outline-color: var(--gold);
@@ -195,22 +195,30 @@
     url("/photos/slate.webp") 60% 62% / cover;
 }
 .scene {
-  flex: 1;
+  flex: 1 0 auto;
   display: grid;
   position: relative;
   align-items: center;
-  grid-template-columns: 41% 59%;
+  grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
   padding-block: clamp(32px, 5svh, 96px) 18px;
 }
 .food {
+  position: relative;
   pointer-events: none;
   grid-column: 2;
   grid-row: 1;
+  align-self: stretch;
+  container-type: size;
+}
+.food > span {
   position: absolute;
-  justify-self: center;
-  width: min(111%, calc(var(--tall) * 1.04), 850px);
+  left: 50%;
+  top: 50%;
+  translate: -50% -52%;
+  width: min(99cqw, 120cqh, 850px);
 }
 .copy {
+  min-width: 0;
   grid-row: 1;
   position: relative;
   z-index: 1;
@@ -273,7 +281,7 @@
   background: #ffebd81a;
 }
 .add {
-  height: 52px;
+  min-height: 52px;
   background: var(--cream);
   color: #23170b;
   gap: 24px;
@@ -283,7 +291,7 @@
   font-weight: 700;
   transition: background 0.2s;
 }
-.add span {
+.add .plus {
   font-size: 22px;
   font-weight: 400;
 }
@@ -294,13 +302,15 @@
   color: #27180d;
 }
 .options {
+  min-width: 0;
+  max-width: 100%;
   margin-top: 20px;
   border: 1px solid var(--rule);
   width: fit-content;
 }
 .options button {
   font-size: 14px;
-  min-height: 40px;
+  min-height: 44px;
   padding-inline: 14px;
 }
 .more {
@@ -346,6 +356,8 @@
 }
 .drawer {
   margin: auto 0 auto auto;
+  overflow-y: auto;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
   position: fixed;
   width: min(445px, 100%);
   max-width: 100%;
@@ -353,7 +365,8 @@
   max-height: 100dvh;
   overscroll-behavior: contain;
   border: 0;
-  padding: 62px clamp(20px, 5vw, 38px);
+  padding-inline: clamp(16px, 5vw, 38px);
+  padding-top: clamp(48px, 7dvh, 62px);
   background: #1c120e;
   color: var(--cream);
 }
@@ -412,12 +425,16 @@
   margin: 22px 0;
   font-size: 22px;
 }
-@media (max-height: 740px) and (min-width: 761px), (min-width: 761px) and (max-width: 960px) {
+.inlinePrice {
+  display: none;
+}
+@media (max-width: 1100px), (max-height: 760px) {
   .restaurant {
     --head: 106px;
+    --width: 92%;
   }
   .copy h2 {
-    font-size: clamp(64px, min(8.8vw, 11.8svh), 94px);
+    font-size: clamp(58px, min(8.8vw, 11.7svh), 94px);
     margin: 14px 0 18px;
   }
   .copy p {
@@ -427,24 +444,18 @@
     height: 56px;
   }
   .scene {
-    padding-block: 22px 12px;
-  }
-  .food {
-    width: min(107%, max(390px, var(--tall)));
+    padding-block: 18px 12px;
   }
   .price {
     margin: 12px 0;
   }
   .add {
-    gap: 9px;
-    padding-inline: 15px;
+    gap: 10px;
+    padding-inline: 14px;
     font-size: 15px;
   }
   .controls {
     gap: 10px;
-  }
-  .quantity button {
-    width: 38px;
   }
   .options button {
     font-size: 13px;
@@ -455,47 +466,63 @@
   }
 }
 @media (max-width: 960px) {
-  .restaurant {
-    --width: 92%;
-  }
   .right a {
     display: none;
   }
+  .tabs {
+    gap: clamp(16px, 3vw, 28px);
+  }
+  .tabs a {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+  .restaurant .brand {
+    font-size: clamp(17px, 2.5vw, 23px);
+    gap: 6px;
+  }
 }
 @media (max-width: 760px) {
-  .restaurant {
-    --width: 89%;
-    --head: 146px;
-  }
   .strip {
-    padding-inline: 5.5%;
+    padding-inline: 4%;
     font-size: 13px;
   }
   .strip span {
     display: none;
+  }
+  .brand svg {
+    width: 18px;
+  }
+  .kitchen {
+    display: block;
+  }
+  .kitchen > div + div {
+    margin-top: 40px;
+  }
+  .more {
+    font-size: 11px;
+  }
+}
+@media (max-width: 639px) {
+  .restaurant {
+    --head: 138px;
   }
   .mast {
     align-content: space-between;
     flex-wrap: wrap;
   }
   .restaurant .brand {
-    max-width: 75%;
-    gap: 7px;
-    font-size: 22px;
-  }
-  .brand svg {
-    width: 18px;
+    max-width: 72%;
+    font-size: 21px;
   }
   .right,
   .brand {
-    height: 56px;
+    height: 50px;
   }
   .tabs {
-    position: relative;
-    left: auto;
+    position: static;
     transform: none;
     order: 3;
-    height: 47px;
+    height: 45px;
     width: 100%;
     justify-content: space-around;
     gap: 0;
@@ -503,140 +530,152 @@
   .tabs a {
     padding-inline: 10px;
   }
+}
+
+/* On taller screens, the image gets the space left by the text and order controls. */
+@media (max-width: 639px), (max-aspect-ratio: 1/1) {
+  .restaurant {
+    --width: 90%;
+  }
   .course {
     background:
       linear-gradient(to top, #100905 0%, #100905ec 35%, transparent 70%),
-      url("/photos/slate.webp") 77% top / auto max(360px, 62%) no-repeat,
+      url("/photos/slate.webp") 77% top / auto max(320px, 64%) no-repeat,
       #100905;
   }
   .scene {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 0 18px;
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(144px, 1fr) auto;
+    padding: 0 0 clamp(14px, 2.8svh, 36px);
   }
   .food {
-    position: relative;
-    width: min(105%, max(260px, 48svh));
-    margin-block: -1svh -2.8svh;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .food > span {
+    width: min(105cqw, 116cqh, 850px);
+    translate: -50% -54%;
   }
   .copy {
+    grid-row: 2;
     text-align: center;
-    width: 100%;
   }
-  .eyebrow {
+  .copy .eyebrow {
     display: none;
   }
   .copy h2 {
-    font-size: clamp(40px, 10.5vw, 66px);
-    margin: 0 0 12px;
+    font-size: clamp(36px, 10.8vw, 84px);
+    margin: 0 0 clamp(8px, 1.2svh, 16px);
   }
   .copy h2 em {
     display: inline;
   }
   .copy p {
-    font-size: 15px;
-    line-height: 1.48;
+    font-size: clamp(15px, 2.4vw, 20px);
+    line-height: 1.45;
     margin: auto;
     max-width: 41ch;
   }
   .price {
-    margin: 12px 0;
-    font-size: 25px;
+    margin: clamp(10px, 1.4svh, 20px) 0;
+    font-size: clamp(25px, 4vw, 34px);
   }
   .controls,
   .options {
     justify-content: center;
   }
   .options {
-    margin: 15px auto 0;
+    margin: clamp(12px, 1.6svh, 23px) auto 0;
   }
   .options button {
-    padding-inline: 11px;
-    font-size: 13px;
-  }
-  .add {
-    padding-inline: 16px;
-    gap: 12px;
-    font-size: 15px;
-    height: 48px;
-  }
-  .quantity button,
-  .quantity span {
-    height: 46px;
-  }
-  .controls {
-    gap: 10px;
+    padding-inline: clamp(8px, 2.6vw, 18px);
+    font-size: clamp(13px, 2.2vw, 16px);
   }
   .controls .add {
     flex: 1;
-    max-width: 215px;
+    max-width: 260px;
+  }
+}
+@media (max-width: 639px) and (max-height: 784px), (max-aspect-ratio: 1/1) and (max-height: 850px) {
+  .restaurant {
+    --head: 128px;
+  }
+  .right,
+  .brand {
+    height: 42px;
+  }
+  .tabs {
+    height: 44px;
+  }
+  .scene {
+    padding-bottom: 12px;
+  }
+  .copy h2 {
+    font-size: clamp(34px, min(10.7vw, 6.2svh), 52px);
+  }
+  .copy p {
+    font-size: clamp(14px, 2.1svh, 16px);
+    line-height: 1.35;
+  }
+  .options {
+    margin-top: 10px;
+  }
+  .price,
+  .controls .plus {
+    display: none;
+  }
+  .inlinePrice {
+    display: inline;
+  }
+  .controls {
+    margin-top: 12px;
+  }
+  .controls .add {
+    min-height: 46px;
+    padding: 6px 8px;
+    gap: 8px;
+  }
+  .controls .quantity :is(button, span) {
+    height: 44px;
   }
   .more {
-    height: 58px;
-    font-size: 11px;
-  }
-  .kitchen {
-    display: block;
-  }
-  .kitchen .eyebrow {
-    display: flex;
-  }
-  .kitchen > div + div {
-    margin-top: 40px;
+    height: 46px;
   }
 }
 @media (max-width: 374px) {
   .restaurant {
-    --width: 92%;
+    --width: 93%;
   }
-  .controls .quantity button {
-    width: 38px;
-  }
-  .copy h2 {
-    font-size: 36px;
-  }
-  .options button {
-    padding: 0 9px;
+  .controls {
+    gap: 7px;
   }
   .controls .add {
-    padding: 0 9px;
-  }
-}
-@media (max-height: 730px) and (max-width: 760px) {
-  .restaurant {
-    --head: 126px;
-  }
-  .brand,
-  .right {
-    height: 42px;
-  }
-  .tabs {
-    height: 42px;
-  }
-  .food {
-    width: min(96%, 40svh);
-    margin-block: -1svh -1.8svh;
-  }
-  .price {
-    margin: 6px 0;
-  }
-  .copy p {
     font-size: 14px;
+    padding-inline: 5px;
   }
-  .more {
-    height: 46px;
+  .quantity span {
+    width: 27px;
+  }
+  .options button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .copy h2 {
+    font-size: 34px;
   }
 }
 
-@media (min-width: 550px) and (max-height: 520px) {
+/* Side-by-side layout for smaller laptops and devices turned sideways. */
+@media (min-width: 640px) and (min-aspect-ratio: 1/1) and (max-height: 650px),
+  (min-width: 550px) and (max-height: 520px),
+  (min-width: 640px) and (max-width: 760px) and (orientation: landscape) {
   .restaurant {
     --head: 90px;
-    --width: 94%;
+    --width: 93%;
   }
   .strip {
     height: 36px;
-    padding-inline: 3%;
+    padding-inline: 3.5%;
   }
   .mast {
     height: 54px;
@@ -644,7 +683,7 @@
     flex-wrap: nowrap;
   }
   .restaurant .brand {
-    font-size: 17px;
+    font-size: clamp(16px, 2.5vw, 21px);
     max-width: 25%;
     letter-spacing: 0.1em;
   }
@@ -653,24 +692,25 @@
     transform: none;
     order: 0;
     width: auto;
-    gap: 2px;
+    gap: clamp(2px, 1vw, 18px);
     height: 54px;
   }
   .tabs a {
     padding-inline: 8px;
-    font-size: 11px;
     letter-spacing: 0.08em;
   }
   .scene {
-    display: grid;
     grid-template-columns: 47% 53%;
-    padding: 14px 0;
+    grid-template-rows: auto;
+    padding: 12px 0;
   }
   .food {
-    margin: 0;
-    position: absolute;
-    width: min(100%, 78svh);
-    align-self: center;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .food > span {
+    width: min(102cqw, 117cqh, 680px);
+    translate: -50% -53%;
   }
   .course {
     background:
@@ -678,17 +718,18 @@
       url("/photos/slate.webp") center/cover;
   }
   .copy {
+    grid-row: 1;
     text-align: left;
   }
   .copy h2 {
-    font-size: min(5.8vw, 40px);
-    margin: 0 0 8px;
+    font-size: clamp(30px, min(5.8vw, 11svh), 70px);
+    margin: 0 0 10px;
   }
   .copy h2 em {
     display: inline;
   }
   .copy p {
-    font-size: 13px;
+    font-size: clamp(13px, 2.6svh, 16px);
     margin: 0;
     line-height: 1.35;
   }
@@ -697,35 +738,102 @@
     display: none;
   }
   .price {
-    font-size: 20px;
-    margin: 6px 0;
+    font-size: 22px;
+    margin: 8px 0;
   }
   .controls {
-    gap: 6px;
+    gap: 8px;
     justify-content: flex-start;
   }
   .controls .quantity button,
   .controls .quantity span {
-    height: 38px;
-    width: 33px;
+    height: 42px;
   }
   .controls .add {
-    height: 40px;
-    font-size: 14px;
-    gap: 5px;
-    padding: 0 6px;
+    min-height: 44px;
+    gap: 8px;
+    padding: 6px;
     flex: 1;
+    max-width: 220px;
   }
   .options {
-    margin: 8px 0 0;
+    margin: 10px 0 0;
   }
   .options button {
-    font-size: 12px;
-    min-height: 33px;
+    font-size: clamp(12px, 1.6vw, 14px);
+    min-height: 42px;
     padding: 0 7px;
   }
   .more {
     height: 44px;
+  }
+}
+@media (min-width: 550px) and (max-height: 470px) {
+  .price,
+  .controls .plus {
+    display: none;
+  }
+  .inlinePrice {
+    display: inline;
+  }
+  .copy h2 {
+    margin-bottom: 6px;
+  }
+  .controls {
+    margin-top: 8px;
+  }
+  .controls .add {
+    font-size: 14px;
+  }
+  .controls .quantity span {
+    width: 26px;
+  }
+  .options {
+    margin-top: 8px;
+  }
+  .scene {
+    padding: 8px 0;
+  }
+  .drawer p {
+    margin-bottom: 12px;
+  }
+  .drawer h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+  .line {
+    padding: 10px 0;
+  }
+  .total {
+    margin: 12px 0;
+  }
+}
+@media (max-height: 370px) and (min-width: 550px) {
+  .restaurant {
+    --head: 80px;
+  }
+  .mast,
+  .tabs {
+    height: 44px;
+  }
+  .scene {
+    padding: 5px 0;
+  }
+  .copy h2 {
+    font-size: clamp(27px, 5.1vw, 35px);
+  }
+  .controls .add {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .controls .quantity button {
+    width: 38px;
+  }
+  .controls .quantity span {
+    width: 22px;
+  }
+  .options button {
+    min-height: 36px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

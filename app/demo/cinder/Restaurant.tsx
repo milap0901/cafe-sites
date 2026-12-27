@@ -81,7 +81,11 @@ function Course({ dish, index, add }: { dish: Special; index: number; add: (line
                 setQuantity(1);
               }}
             >
-              Add to order <span aria-hidden="true">+</span>
+              Add to order
+              <span className={s.plus} aria-hidden="true">
+                +
+              </span>
+              <strong className={s.inlinePrice}>{rupees(dish.price * quantity)}</strong>
             </button>
           </div>
         </div>
@@ -118,18 +122,34 @@ export default function Restaurant() {
   const dialog = useRef<HTMLDialogElement>(null);
   const total = lines.reduce((sum, line) => sum + line.quantity * line.dish.price, 0);
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+  const mast = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    for (const { id } of [...specials, { id: "kitchen" }]) {
-      const node = document.getElementById(id);
-      if (node) observer.observe(node);
+    const sections = [...specials.map(({ id }) => id), "kitchen"].map((id) => document.getElementById(id)!);
+    let width = window.innerWidth;
+    let selected: HTMLElement | undefined;
+    function syncSection() {
+      if (!mast.current) return;
+      // A sideways phone can fit a different number of sections at the old scroll offset.
+      // Keep the current dish when the width changes, but let browser toolbars resize freely.
+      if (width !== window.innerWidth) {
+        width = window.innerWidth;
+        selected?.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+      const mid = (mast.current.getBoundingClientRect().bottom + window.innerHeight) / 2;
+      const next =
+        sections.find((node) => node.getBoundingClientRect().bottom > mid) ?? sections[sections.length - 1];
+      if (selected !== next) {
+        selected = next;
+        setActive(next.id);
+      }
     }
-    return () => observer.disconnect();
+    syncSection();
+    window.addEventListener("scroll", syncSection, { passive: true });
+    window.addEventListener("resize", syncSection);
+    return () => {
+      window.removeEventListener("scroll", syncSection);
+      window.removeEventListener("resize", syncSection);
+    };
   }, []);
   function add(line: Line) {
     setLines((old) => {
@@ -157,7 +177,7 @@ export default function Restaurant() {
             Get this design <Arrow />
           </Link>
         </div>
-        <div className={s.mast}>
+        <div ref={mast} className={s.mast}>
           <h1 className={s.brand}>
             <svg width="24" height="32" viewBox="0 0 28 36" fill="currentColor" aria-hidden="true">
               <path d="M13 0C16 10 4 14 8 21c-4-2-4-7-4-7-8 13 2 21 8 21-6-6 1-10 2-16 6 6 7 10 3 16C34 30 27 9 13 0Z" />
