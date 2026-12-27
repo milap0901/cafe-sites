@@ -1,6 +1,6 @@
 # CafeSites
 
-CafeSites is a Next.js App Router website for a café web design studio. The portfolio uses original illustrations and labels concept work explicitly.
+CafeSites is a Next.js App Router website for a café web design studio. The portfolio uses generated concept imagery and original illustrations and labels concept work explicitly.
 
 ## Local development
 
@@ -21,7 +21,9 @@ Copy `.env.example` to `.env.local` for local overrides. Set the same variables 
 | --- | --- |
 | data/site.ts | Navigation, metadata, contact defaults, cup colour, motion speed and rendering resolution limit. |
 | data/content.ts | Homepage pitch and audience ribbon, page introductions, packages, service list, FAQ, process, studio principles and enquiry choices. |
-| data/projects.ts | Project names, slugs, concept status, preview text, brief and solution. Add an entry to create its detail page and sitemap entry. Use unique lowercase URL-safe slugs and keep at least one project. Set image to a path under public such as /images/coffee.webp and provide imageAlt to replace an illustrated preview. |
+| data/projects.ts | Project names, slugs, concept status, preview text, brief and solution. Add an entry to create its detail page and sitemap entry. Use unique lowercase URL-safe slugs and keep at least one project. Set image to a path under public such as /images/coffee.webp and provide imageAlt to replace the project card preview. |
+| data/studio.ts | Palettes, preview menus, sample checkout options and prices, planner features and their package levels. Keep sizes and corresponding prices in the same order. A reservation has an empty price list. |
+| public/photos/, app/studio.css | Optimised concept photos and the layout, transitions and container queries for the editor and interactive previews. |
 | app/globals.css | Theme colours, fonts, responsive breakpoints, transitions and motion preferences. |
 | components/coffee.ts | Three.js geometry, lighting, printed graphics, gestures and animation. |
 | public/mug.svg, app/icon.svg | Logo and favicon. Update both for a rebrand. |
@@ -35,6 +37,14 @@ Copy `.env.example` to `.env.local` for local overrides. Set the same variables 
 - Services and Home use the same package list. A quote link opens /contact?package=Signature or the matching configured package. Unknown values fall back to Help me choose.
 - Contact opens a WhatsApp draft for the visitor to review and send. The website does not send, store or track enquiries. The draft also has a mailto fallback. Check both destinations in preview before launch.
 - Verify /sitemap.xml, /robots.txt and the canonical URLs against the production domain after deploying.
+
+## Personalised previews and planner
+
+On Home, open **Preview my café** and set a name, style and colour. The three concept sites have a bean shop, a table reservation and a cake pickup flow. All three are simulations. **Use this style** in a full-screen work example carries the palette and layout back to the editor while retaining any name already entered. Each variant uses the first matching entry in `data/projects.ts` as its default. Keep a project for each of the three variants.
+
+The planner on Home and Services recommends a package by feature scope. Its levels refer to the order of the three packages in `data/content.ts`. Adding kitchen and billing also selects QR ordering. The optional budget calculation deducts twelve months of running costs from the first-year budget. These are visitor inputs. The studio confirms its prices in a written quote.
+
+**Review my brief** copies the selections into editable fields. The site keeps the plan and identity in memory during client navigation. Reloading clears them. A personalised QR link includes only the preview name, style and colour in its URL fragment. It excludes budget details and basket contents.
 
 ## Interactive demo
 

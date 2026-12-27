@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { describe, sizes, toppings, flavours, extras, sauces, type Recipe } from "@/data/custom";
+import { useStudio } from "./StudioState";
+import { sampleName } from "@/data/studio";
 import FoodArt from "./FoodArt";
 import "./builder.css";
 
@@ -32,7 +34,7 @@ export function BuilderLinks({ open }: { open: (r: Recipe) => void }) {
           aria-label={`Build your own ${r.kind.toLowerCase()}`}
           aria-haspopup="dialog"
         >
-          <FoodArt recipe={r} />
+          <img src={`/photos/${r.kind.toLowerCase()}.webp`} width={140} height={110} loading="lazy" alt="" />
           <span>
             Build your own<strong>{r.kind} ↗</strong>
           </span>
@@ -44,6 +46,7 @@ export function BuilderLinks({ open }: { open: (r: Recipe) => void }) {
 
 type Props = { initial: Recipe; editing: boolean; onSave: (r: Recipe) => void; onClose: () => void };
 export default function MenuBuilder({ initial, editing, onSave, onClose }: Props) {
+  const { brand } = useStudio();
   const ref = useRef<HTMLDialogElement>(null);
   const [recipe, setRecipe] = useState<Recipe>(initial);
   const [lid, setLid] = useState(false);
@@ -89,10 +92,8 @@ export default function MenuBuilder({ initial, editing, onSave, onClose }: Props
               </div>
               <div className="lid">
                 <span>✦</span>
-                <strong>
-                  Ember
-                  <br />
-                  &amp; Oak
+                <strong style={{ fontSize: brand.name.length > 14 ? "7cqw" : "11cqw" }}>
+                  {sampleName(brand)}
                 </strong>
                 <small>P I Z Z E R I A</small>
               </div>

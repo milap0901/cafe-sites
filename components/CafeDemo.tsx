@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { floor, journey, products } from "@/data/demo";
 import { Arrow, Star } from "./Shared";
+import { useStudio } from "./StudioState";
+import { sampleName, themeStyle, palettes, themes, type Theme } from "@/data/studio";
 import Dish from "./Dish";
 import FoodArt from "./FoodArt";
 import MenuBuilder, { BuilderLinks } from "./MenuBuilder";
@@ -16,6 +18,8 @@ const sample: number[] = products.map((_, i) => (i === 0 || i === 3 ? 1 : 0));
 const groups = ["All", "Coffee", "Food"];
 
 export default function CafeDemo({ standalone = false }: { standalone?: boolean }) {
+  const { brand, setBrand } = useStudio();
+  const titleName = sampleName(brand);
   const [step, setStep] = useState(0);
   const [orderStage, setOrderStage] = useState(0);
   const [view, setView] = useState<"before" | "after" | "qr">("after");
@@ -64,8 +68,23 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
   const statuses = floor.map((s, i) => (i === 3 ? status : s));
 
   useEffect(() => {
-    setAddress(new URL("/demo", location.origin).href);
-  }, []);
+    if (location.pathname !== "/demo" || !location.hash.startsWith("#preview=")) return;
+    const params = new URLSearchParams(location.hash.slice(1));
+    const theme = params.get("style") as Theme;
+    const palette = Number(params.get("colour"));
+    if (Object.hasOwn(themes, theme) && Number.isInteger(palette) && palettes[palette]) {
+      setBrand({ theme, palette, name: (params.get("preview") || "").slice(0, 38) });
+    }
+  }, [setBrand]);
+  useEffect(() => {
+    const url = new URL("/demo", location.origin);
+    url.hash = new URLSearchParams({
+      preview: brand.name,
+      style: brand.theme,
+      colour: String(brand.palette),
+    }).toString();
+    setAddress(url.href);
+  }, [brand]);
   function select(next: number) {
     setWatch(false);
     if (next !== 4) {
@@ -87,6 +106,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
   }
   function play() {
     reset();
+    stage.current?.scrollIntoView({ block: "center" });
     setWatch(true);
     setView("before");
   }
@@ -124,6 +144,9 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
   function next() {
     if (step === 3) setOrderStage(4);
     select(step + 1);
+    if (stage.current && stage.current.getBoundingClientRect().top < -50) {
+      requestAnimationFrame(() => stage.current?.scrollIntoView({ block: "start" }));
+    }
   }
   const action = (label: string, disabled = false) => (
     <button className="send" disabled={disabled} onClick={next}>
@@ -189,6 +212,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
         </div>
         <div
           ref={stage}
+          style={themeStyle(brand)}
           className={"stage scene-" + step}
           onClickCapture={() => setWatch(false)}
           onKeyDownCapture={() => setWatch(false)}
@@ -208,7 +232,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                 </div>
                 {view === "before" ? (
                   <div className="old sheet">
-                    <b>EMBER &amp; OAK</b>
+                    <b>{titleName}</b>
                     <small>— CAFÉ MENU —</small>
                     {groups.slice(1).map((g) => (
                       <div key={g}>
@@ -258,7 +282,9 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                         />
                       </div>
                     )}
-                    <small>Each device starts a separate demo.</small>
+                    <small>
+                      The code shares your preview name and colours. Each device starts a fresh order.
+                    </small>
                     <button className="send" onClick={() => setView("after")}>
                       Open menu here <Arrow angle={0} />
                     </button>
@@ -266,7 +292,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                 ) : (
                   <div className="sheet modern">
                     <div className="sheet-title">
-                      <b>Ember &amp; Oak</b>
+                      <b>{titleName}</b>
                       <span>Table 04</span>
                     </div>
                     <BuilderLinks
@@ -425,6 +451,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
             )}
             {step === 3 && (
               <div className="sheet ticket receipt">
+                <p className="receipt-brand">{titleName}</p>
                 <div className="sheet-title">
                   <b>Guest bill</b>
                   <span>Table 04</span>
@@ -493,7 +520,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
               </div>
             )}
           </div>
-          <small className="fiction">Sample café · No real orders or payments</small>
+          <small className="fiction">Demo only · No real orders or payments</small>
         </div>
         {builder && (
           <MenuBuilder

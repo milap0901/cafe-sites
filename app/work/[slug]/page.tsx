@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
-import { Preview } from "@/components/Portfolio";
+import Concept from "@/components/Concept";
+import { themes } from "@/data/studio";
 import { Arrow, Intro, Rows } from "@/components/Shared";
 
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
@@ -23,12 +24,11 @@ export default async function ProjectPage(props: Props) {
         {p.short}
       </Intro>
       <article className="wrap bottom study">
-        <div
-          role="img"
-          aria-label={p.imageAlt || `${p.name} preview. ${p.lead}${p.em} Primary action: ${p.cta}`}
-        >
-          <Preview p={p} />
-        </div>
+        {p.concept ? (
+          <Concept brand={{ name: p.name, theme: p.variant, palette: themes[p.variant].palette }} project />
+        ) : (
+          p.image && <img src={p.image} alt={p.imageAlt || p.name} style={{ width: "100%" }} />
+        )}
         <Rows
           items={[
             ["The brief", p.need],

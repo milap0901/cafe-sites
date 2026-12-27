@@ -5,7 +5,9 @@ import { CONTACT_EMAIL, SITE_URL, pages } from "@/data/site";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "@fontsource/caveat/latin-500.css";
+import { StudioState } from "@/components/StudioState";
 import "./globals.css";
+import "./studio.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,9 +39,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <StudioState>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </StudioState>
       </body>
     </html>
   );

@@ -1,3 +1,4 @@
+import Planner from "./Planner";
 import Link from "next/link";
 import { packages } from "@/data/content";
 import { Arrow, Star } from "./Shared";
@@ -32,6 +33,7 @@ export default function Packages() {
             </article>
           ))}
         </div>
+        <Planner />
       </div>
     </section>
   );

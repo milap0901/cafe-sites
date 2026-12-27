@@ -3,7 +3,7 @@ export const hero = {
   title: "Websites for",
   accent: "coffee people.",
   intro:
-    "We design and build custom websites for cafés, bakeries and roasters that turn online visits into real-world regulars.",
+    "Custom websites for cafés, bakeries and roasters. Try your name and colours on a working menu, then follow an order to the kitchen.",
 };
 export const audiences = ["Coffee shops", "Bakeries", "Roasters", "Bistros", "Brunch spots", "Tea houses"];
 export const processSteps = [

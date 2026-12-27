@@ -2,9 +2,29 @@
 import { useState } from "react";
 import { needs, packages } from "@/data/content";
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/data/site";
+import { useStudio } from "./StudioState";
+import { palettes, themes, rupees } from "@/data/studio";
 import { Arrow } from "./Shared";
 
-export default function ContactForm({ initial, choice }: { initial: string; choice: string }) {
+export default function ContactForm({
+  initial,
+  choice,
+  includePlan,
+}: {
+  initial: string;
+  choice: string;
+  includePlan: boolean;
+}) {
+  const { brand, plan } = useStudio();
+  const custom = Boolean(brand.name.trim() || brand.palette !== 0 || brand.theme !== "m1");
+  const notes = [
+    custom && `Style: ${themes[brand.theme].label}, ${palettes[brand.palette].label}`,
+    includePlan && plan.features.length > 0 && `Features: ${plan.features.join(", ")}`,
+    includePlan && plan.budget && `First-year budget: ${rupees(Number(plan.budget))}`,
+    includePlan && plan.monthly && `Estimated running costs: ${rupees(Number(plan.monthly))}/month`,
+  ]
+    .filter(Boolean)
+    .join("\n");
   const [draft, setDraft] = useState("");
   const whatsapp = `https://wa.me/${WHATSAPP_NUMBER}?text=`;
   function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -36,7 +56,14 @@ export default function ContactForm({ initial, choice }: { initial: string; choi
         </label>
         <label>
           Café name *
-          <input name="cafe" required pattern=".*\S.*" maxLength={100} autoComplete="organization" />
+          <input
+            name="cafe"
+            defaultValue={brand.name}
+            required
+            pattern=".*\S.*"
+            maxLength={100}
+            autoComplete="organization"
+          />
         </label>
         <label>
           City
@@ -71,6 +98,7 @@ export default function ContactForm({ initial, choice }: { initial: string; choi
         Anything else?
         <textarea
           name="message"
+          defaultValue={notes}
           maxLength={600}
           rows={3}
           placeholder="Your goals, launch date or questions…"

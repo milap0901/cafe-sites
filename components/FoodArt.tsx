@@ -1,3 +1,5 @@
+import { sampleName } from "@/data/studio";
+import { useStudio } from "./StudioState";
 import { useId } from "react";
 import { flavours, sauces, type Recipe } from "@/data/custom";
 
@@ -128,6 +130,8 @@ function PizzaArt({ recipe, compact }: { recipe: Extract<Recipe, { kind: "Pizza"
 }
 
 function GelatoArt({ recipe, compact }: { recipe: Extract<Recipe, { kind: "Gelato" }>; compact: boolean }) {
+  const { brand } = useStudio();
+  const name = sampleName(brand);
   const id = useId();
   const count = recipe.scoops.length;
   const positions =
@@ -286,10 +290,12 @@ function GelatoArt({ recipe, compact }: { recipe: Extract<Recipe, { kind: "Gelat
         fill="#b32651"
         fontFamily="DM Sans Variable, sans-serif"
         fontWeight="950"
-        fontSize="28"
-        letterSpacing="-2"
+        fontSize="26"
+        letterSpacing="-1"
+        textLength={name.length > 10 ? 162 : undefined}
+        lengthAdjust="spacingAndGlyphs"
       >
-        CafeSites
+        {name}
       </text>
       <text
         x="160"

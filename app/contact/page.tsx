@@ -7,9 +7,9 @@ export const metadata = pages.contact;
 export default async function Contact({
   searchParams,
 }: {
-  searchParams: Promise<{ package?: string; need?: string }>;
+  searchParams: Promise<{ package?: string; need?: string; from?: string }>;
 }) {
-  const { package: pkg, need } = await searchParams;
+  const { package: pkg, need, from } = await searchParams;
   const choice = need === "menu" ? "Online menu" : need === "ordering" ? "Booking & ordering" : "";
   const selected = packages.find((p) => p.name === pkg)?.name || "";
   return (
@@ -23,7 +23,12 @@ export default async function Contact({
           {CONTACT_EMAIL} <Arrow />
         </a>
       </div>
-      <ContactForm key={selected + choice} initial={selected} choice={choice} />
+      <ContactForm
+        key={selected + choice + from}
+        includePlan={from === "planner"}
+        initial={selected}
+        choice={choice}
+      />
     </div>
   );
 }
