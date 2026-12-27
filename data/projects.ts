@@ -1,7 +1,7 @@
-// Portfolio data. To add a real client: add an entry here and set `image` to a file in /public/images.
-// Entries without `image` render the CSS mockup and a "Concept" chip.
+// Add a project with a unique slug. Set concept to false for commissioned work.
 export type Project = {
   slug: string;
+  concept: boolean;
   name: string;
   kind: string;
   variant: "m1" | "m2" | "m3";
@@ -23,6 +23,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "ember-and-oak",
+    concept: true,
     name: "Ember & Oak",
     kind: "Specialty roaster",
     variant: "m1",
@@ -35,12 +36,13 @@ export const projects: Project[] = [
     cta: "Shop beans",
     short:
       "A dark, quiet site for a roaster that sells beans and subscriptions as well as coffee by the cup.",
-    need: "sell beans and subscriptions online without losing the feel of the café.",
-    did: "a dark, calm design with big product photography, a brew guide that brings people back, and clear opening hours for walk-ins.",
+    need: "Sell beans and subscriptions online without losing the feel of the café.",
+    did: "A dark, calm design with big product photography, a brew guide that brings people back, and clear opening hours for walk-ins.",
     chips: ["Design", "Shop", "Local search"],
   },
   {
     slug: "leaf-and-lantern",
+    concept: true,
     name: "Leaf & Lantern",
     kind: "Garden bistro",
     variant: "m2",
@@ -53,12 +55,13 @@ export const projects: Project[] = [
     cta: "Book a table",
     short:
       "Light and airy, with a seasonal menu the owner changes herself and a booking button that is never more than a tap away.",
-    need: "a menu that changes with the season, and tables that fill on weekends.",
-    did: "a light, airy layout, a menu the owner edits herself in minutes, and a booking button on every screen.",
+    need: "A menu that changes with the season, and tables that fill on weekends.",
+    did: "A light, airy layout, a menu the owner edits herself in minutes, and a booking button on every screen.",
     chips: ["Design", "Booking", "Easy editing"],
   },
   {
     slug: "sugar-lane",
+    concept: true,
     name: "Sugar Lane",
     kind: "Corner bakery",
     variant: "m3",
@@ -70,8 +73,8 @@ export const projects: Project[] = [
     foot: "Pre-order cakes for pickup",
     cta: "Order a cake",
     short: "A bold, friendly site with a daily-bakes board and simple cake pre-orders.",
-    need: "stop losing cake orders to missed phone calls.",
-    did: "a bold, friendly design, a daily-bakes board and a simple pre-order form for cakes and pickups.",
+    need: "Stop losing cake orders to missed phone calls.",
+    did: "A bold, friendly design, a daily-bakes board and a simple pre-order form for cakes and pickups.",
     chips: ["Design", "Pre-orders", "Mobile-first"],
   },
 ];

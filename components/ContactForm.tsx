@@ -1,52 +1,65 @@
 "use client";
+import { useState } from "react";
+import { needs, packages } from "@/data/content";
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/data/site";
+import { Arrow } from "./Shared";
 
-const NEEDS = ["New website", "Refresh my site", "Online menu", "Booking / ordering", "Google & local search"];
-
-// No backend needed: submitting opens WhatsApp (app or web) with the enquiry typed out, ready for the visitor to press send.
-export default function ContactForm() {
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const needs = d.getAll("need").join(", ") || "not specified";
-    const note = String(d.get("message") || "").trim();
+export default function ContactForm({ initial }: { initial: string }) {
+  const [draft, setDraft] = useState("");
+  const whatsapp = `https://wa.me/${WHATSAPP_NUMBER}?text=`;
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const d = new FormData(event.currentTarget);
+    const field = (key: string) => String(d.get(key) || "").trim();
     const text = [
-      "Hi CafeSites, I'd like a website for my café.",
+      "Hi CafeSites, I’d like to discuss a project.",
       "",
-      `Name: ${d.get("name")}`,
-      `Café: ${d.get("cafe")}`,
-      `City: ${d.get("city") || "-"}`,
-      `Current website: ${d.get("site") || "none"}`,
-      `Looking for: ${needs}`,
-      ...(note ? ["", note] : []),
-    ].join("\n");
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      `Name: ${field("name")}`,
+      `Café: ${field("cafe")}`,
+      field("city") && `City: ${field("city")}`,
+      field("site") && `Website: ${field("site")}`,
+      `Package: ${field("package") || "Please advise"}`,
+      `Looking for: ${d.getAll("need").join(", ") || "Please advise"}`,
+      field("message"),
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const encoded = encodeURIComponent(text);
+    setDraft(encoded);
+    window.open(whatsapp + encoded, "_blank", "noopener,noreferrer");
   }
-
   return (
-    <form className="form rv" onSubmit={onSubmit}>
+    <form onSubmit={submit} onChange={() => setDraft("")}>
+      <div className="fields">
+        <label>
+          Your name *<input name="name" required pattern=".*\S.*" maxLength={80} autoComplete="name" />
+        </label>
+        <label>
+          Café name *
+          <input name="cafe" required pattern=".*\S.*" maxLength={100} autoComplete="organization" />
+        </label>
+        <label>
+          City
+          <input name="city" maxLength={70} autoComplete="address-level2" />
+        </label>
+        <label>
+          Current website
+          <input type="url" name="site" maxLength={250} placeholder="https://" />
+        </label>
+      </div>
       <label>
-        Your name
-        <input type="text" name="name" required autoComplete="name" />
+        Website package
+        <select name="package" defaultValue={initial}>
+          <option value="">Help me choose</option>
+          {packages.map((p) => (
+            <option key={p.name}>{p.name}</option>
+          ))}
+        </select>
       </label>
-      <label>
-        Café name
-        <input type="text" name="cafe" required />
-      </label>
-      <label>
-        City
-        <input type="text" name="city" autoComplete="address-level2" />
-      </label>
-      <label>
-        Current website (if any)
-        <input type="url" name="site" placeholder="https://" />
-      </label>
-      <fieldset style={{ border: 0, padding: 0 }}>
-        <legend className="legend" style={{ marginBottom: 10 }}>
-          What do you need?
-        </legend>
+      <fieldset>
+        <legend>What do you need?</legend>
         <div className="checks">
-          {NEEDS.map(n => (
+          {needs.map((n) => (
             <label key={n}>
               <input type="checkbox" name="need" value={n} />
               <span>{n}</span>
@@ -56,16 +69,25 @@ export default function ContactForm() {
       </fieldset>
       <label>
         Anything else?
-        <textarea name="message" />
+        <textarea
+          name="message"
+          maxLength={600}
+          rows={3}
+          placeholder="Your goals, launch date or questions…"
+        />
       </label>
-      <div>
-        <button className="btn" type="submit">
-          Send on WhatsApp →
-        </button>
-        <p className="legend" style={{ marginTop: 14 }}>
-          No WhatsApp? Email us at <a className="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      <p className="hint">
+        Required fields are marked *. You can review the draft in WhatsApp before sending.
+      </p>
+      <button type="submit" className="btn">
+        Continue to WhatsApp <Arrow />
+      </button>
+      {draft && (
+        <p role="status">
+          If WhatsApp didn’t open, <a href={whatsapp + draft}>open your draft</a> or{" "}
+          <a href={`mailto:${CONTACT_EMAIL}?subject=CafeSites%20enquiry&body=${draft}`}>use email</a>.
         </p>
-      </div>
+      )}
     </form>
   );
 }

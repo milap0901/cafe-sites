@@ -1,16 +1,16 @@
 import Link from "next/link";
-
+import { Intro, Arrow } from "@/components/Shared";
 export default function NotFound() {
   return (
-    <section className="sec cta-band">
+    <div className="bottom">
+      <Intro label="404 · Page not found" title="Off the" accent="menu.">
+        This page has moved or no longer exists.
+      </Intro>
       <div className="wrap">
-        <p className="big">
-          That page has <em>gone cold.</em>
-        </p>
-        <Link className="btn" href="/">
-          Back to the homepage →
+        <Link href="/" className="btn">
+          Back home <Arrow />
         </Link>
       </div>
-    </section>
+    </div>
   );
 }
