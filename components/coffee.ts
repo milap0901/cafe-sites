@@ -114,6 +114,8 @@ export function mount(canvas: HTMLCanvasElement, mug: HTMLImageElement, onLost: 
   body.position.y = -0.18;
   body.rotation.y = Math.PI;
   cup.add(body);
+  const cap = new T.Group();
+  cup.add(cap);
   const lid = new T.MeshStandardMaterial({ color: 0x261e1c, roughness: 0.39 });
   const lip = new T.MeshStandardMaterial({ color: 0xfff2d4, roughness: 0.7 });
   function turn(profile: number[][], material: T.Material) {
@@ -124,7 +126,7 @@ export function mount(canvas: HTMLCanvasElement, mug: HTMLImageElement, onLost: 
       ),
       material,
     );
-    cup.add(mesh);
+    (material === lid ? cap : cup).add(mesh);
   }
   turn(
     [
@@ -182,7 +184,18 @@ export function mount(canvas: HTMLCanvasElement, mug: HTMLImageElement, onLost: 
   const hole = new T.Mesh(new T.SphereGeometry(1, 32, 16), new T.MeshBasicMaterial({ color: 0x0a0706 }));
   hole.scale.set(0.138, 0.016, 0.048);
   hole.position.set(0, 1.657, 0.875);
-  cup.add(hole);
+  cap.add(hole);
+  const brew = new T.Mesh(
+    new T.CircleGeometry(1.048, 96),
+    new T.MeshStandardMaterial({ color: 0x391a0b, roughness: 0.18 }),
+  );
+  brew.rotation.x = -Math.PI / 2;
+  brew.position.y = 1.313;
+  cup.add(brew);
+  const rim = new T.Mesh(new T.TorusGeometry(1.064, 0.027, 12, 96), lip);
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = 1.313;
+  cup.add(rim);
   const beanShape = makeBean();
   const beanMat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.49 });
   const beans = [
@@ -209,6 +222,14 @@ export function mount(canvas: HTMLCanvasElement, mug: HTMLImageElement, onLost: 
   light(-1, 5, -2, 1.4, 0xffffff);
 
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const container = canvas.parentElement!;
+  let hoverX = 0,
+    hoverY = 0,
+    tiltX = 0,
+    tiltY = 0;
+  function leave() {
+    hoverX = hoverY = 0;
+  }
   let frame = 0,
     visible = false,
     time = 0,
@@ -232,15 +253,28 @@ export function mount(canvas: HTMLCanvasElement, mug: HTMLImageElement, onLost: 
     if (!motion.matches) time += dt * settings.floatSpeed;
     const t = motion.matches ? 0 : time;
     spin = motion.matches ? goal : T.MathUtils.damp(spin, goal, 11, dt);
+    const rect = container.getBoundingClientRect();
+    const progress = motion.matches ? 0 : T.MathUtils.smoothstep(-rect.top / rect.height, 0, 0.75);
+    const lift = motion.matches ? 0 : Math.min(1, Math.abs(goal - spin) * 0.38);
+    tiltX = T.MathUtils.damp(tiltX, motion.matches ? 0 : hoverX, 6, dt);
+    tiltY = T.MathUtils.damp(tiltY, motion.matches ? 0 : hoverY, 6, dt);
+    cap.position.y = 0.47 * progress + 0.24 * lift;
+    cap.rotation.z = -0.12 * progress - 0.06 * lift;
     cup.position.y = 0.065 * Math.sin(t) + 0.06;
     cup.rotation.set(
-      0.195 + 0.03 * Math.sin(0.75 * t),
-      spin + 0.07 * Math.sin(t * 0.7),
+      0.195 + 0.03 * Math.sin(0.75 * t) + tiltY * 0.1 + progress * 0.16,
+      spin + 0.07 * Math.sin(t * 0.7) + tiltX * 0.24 + progress * Math.PI,
       -0.235 + 0.04 * Math.sin(0.84 * t),
       "ZXY",
     );
     beans.forEach(({ bean, x, y, z, ry }, i) => {
-      bean.position.set(x + 0.041 * Math.sin(i + t), y + 0.09 * Math.sin(t * 1.22 + i * 1.45), 0);
+      const angle = progress * 0.63 + lift * 0.17;
+      const depth = ((i % 3) + 1) * 0.065;
+      bean.position.set(
+        x * Math.cos(angle) - y * Math.sin(angle) + 0.041 * Math.sin(i + t) - depth * tiltX,
+        x * Math.sin(angle) + y * Math.cos(angle) + 0.09 * Math.sin(t * 1.22 + i * 1.45) - depth * tiltY,
+        0,
+      );
       bean.rotation.set(
         0.31 * Math.sin(t + i),
         ry + 0.33 * Math.sin(i + t * 0.69),
@@ -270,6 +304,10 @@ export function mount(canvas: HTMLCanvasElement, mug: HTMLImageElement, onLost: 
     canvas.setPointerCapture(pointer);
   }
   function move(e: PointerEvent) {
+    if (e.pointerType === "mouse" && pointer === undefined) {
+      hoverX = (e.offsetX / canvas.clientWidth) * 2 - 1;
+      hoverY = (e.offsetY / canvas.clientHeight) * 2 - 1;
+    }
     if (pointer === e.pointerId) {
       goal = base + ((e.clientX - start) * 9) / canvas.clientWidth;
       request();
@@ -290,6 +328,7 @@ export function mount(canvas: HTMLCanvasElement, mug: HTMLImageElement, onLost: 
     goal += e.key === "ArrowLeft" ? -0.5 : e.key === "ArrowRight" ? 0.5 : Math.PI;
     request();
   }
+  canvas.addEventListener("pointerleave", leave);
   canvas.addEventListener("pointerdown", down);
   canvas.addEventListener("pointermove", move);
   canvas.addEventListener("pointerup", up);
@@ -308,6 +347,7 @@ export function mount(canvas: HTMLCanvasElement, mug: HTMLImageElement, onLost: 
     size.disconnect();
     document.removeEventListener("visibilitychange", request);
     motion.removeEventListener("change", request);
+    canvas.removeEventListener("pointerleave", leave);
     canvas.removeEventListener("pointerdown", down);
     canvas.removeEventListener("pointermove", move);
     canvas.removeEventListener("pointerup", up);

@@ -30,12 +30,20 @@ export const services = [
     "We use your colours, type and photography to bring the room online. We can build on WordPress or Shopify, or create a custom site for more specific needs.",
   ],
   [
-    "Digital menus",
-    "Guests can browse categories, check prices and find dietary details on a phone. Your team can update a sold-out dish without replacing a PDF.",
+    "Menu redesign & QR ordering",
+    "We redesign your printed menu for phones. Guests scan a table code, browse food and coffee, check ingredients and order straight from their seats.",
   ],
   [
     "Bookings & ordering",
     "Connect an existing reservations tool or let people choose a pickup time and send an order. We map the steps with your team before choosing a platform.",
+  ],
+  [
+    "Kitchen tickets & table service",
+    "Send each table’s order to a kitchen screen. When the last item is ready, a waiter gets a pickup alert with the table number.",
+  ],
+  [
+    "Billing & owner dashboard",
+    "Turn the order into an itemised bill guests can split. A floor view shows which tables need service, what’s ready and what’s been paid.",
   ],
   [
     "Local search",

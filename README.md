@@ -35,3 +35,11 @@ Copy `.env.example` to `.env.local` for local overrides. Set the same variables 
 - Services and Home use the same package list. A quote link opens /contact?package=Signature or the matching configured package. Unknown values fall back to Help me choose.
 - Contact opens a WhatsApp draft for the visitor to review and send. The website does not send, store or track enquiries. The draft also has a mailto fallback. Check both destinations in preview before launch.
 - Verify /sitemap.xml, /robots.txt and the canonical URLs against the production domain after deploying.
+
+## Interactive demo
+
+The homepage, Services and /demo share the same browser-only example. Edit the sample products, prices in rupees, step descriptions and ten-table floor in `data/demo.ts`. Artwork lives in `components/Dish.tsx`. The fourth table is the example order. Each view can be previewed directly with the current basket, or Play tour can run a sample ticket through all five steps.
+
+The QR code links to /demo on the current origin. On a phone, use a publicly reachable deployment or a reachable local network URL. Devices have independent state. No orders, notifications, financial transactions or sales records leave the browser. The enquiry links preselect a service in the contact form. The guest must still review and send the message.
+
+For a manual check, compare Before and After, switch categories, adjust the basket and send it to the kitchen. Tick all lines to enable the waiter alert. Serve, split the bill and check the owner view matches the order total. Test Reset, Play tour and Stop tour with reduced motion as well.

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Arrow, Star, Process } from "@/components/Shared";
+import CafeDemo from "@/components/CafeDemo";
 import Cup from "@/components/Cup";
 import { audiences, hero } from "@/data/content";
 import Packages from "@/components/Packages";
@@ -24,8 +25,8 @@ export default function Home() {
             <Link href="/contact" className="btn primary">
               Start a project <Arrow />
             </Link>
-            <Link href="#work" className="textlink">
-              View our work <Arrow angle={90} />
+            <Link href="#demo" className="textlink">
+              Try the demo <Arrow angle={90} />
             </Link>
           </div>
         </div>
@@ -43,7 +44,8 @@ export default function Home() {
           </div>
         ))}
       </div>
-      <section className="wrap block" id="work">
+      <CafeDemo />
+      <section className="wrap bottom" id="work">
         <p className="tag">
           <Star />
           Selected work

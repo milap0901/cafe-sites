@@ -1,4 +1,5 @@
 import { Intro, Rows, Star } from "@/components/Shared";
+import CafeDemo from "@/components/CafeDemo";
 import Packages from "@/components/Packages";
 import { pages } from "@/data/site";
 import { introductions, services, faqs } from "@/data/content";
@@ -20,9 +21,10 @@ export default function Services() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }}
       />
       <Intro {...introductions.services}>{introductions.services.copy}</Intro>
-      <section aria-label="Services" className="wrap bottom">
+      <section aria-label="Services" className="wrap">
         <Rows items={services} />
       </section>
+      <CafeDemo />
       <Packages />
       <section className="wrap block">
         <p className="tag">

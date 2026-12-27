@@ -4,7 +4,7 @@ import { needs, packages } from "@/data/content";
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "@/data/site";
 import { Arrow } from "./Shared";
 
-export default function ContactForm({ initial }: { initial: string }) {
+export default function ContactForm({ initial, choice }: { initial: string; choice: string }) {
   const [draft, setDraft] = useState("");
   const whatsapp = `https://wa.me/${WHATSAPP_NUMBER}?text=`;
   function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -61,7 +61,7 @@ export default function ContactForm({ initial }: { initial: string }) {
         <div className="checks">
           {needs.map((n) => (
             <label key={n}>
-              <input type="checkbox" name="need" value={n} />
+              <input type="checkbox" name="need" value={n} defaultChecked={n === choice} />
               <span>{n}</span>
             </label>
           ))}

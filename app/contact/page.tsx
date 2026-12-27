@@ -4,8 +4,13 @@ import { pages, WHATSAPP_NUMBER, CONTACT_EMAIL } from "@/data/site";
 import { introductions, packages } from "@/data/content";
 export const metadata = pages.contact;
 
-export default async function Contact({ searchParams }: { searchParams: Promise<{ package?: string }> }) {
-  const pkg = (await searchParams).package;
+export default async function Contact({
+  searchParams,
+}: {
+  searchParams: Promise<{ package?: string; need?: string }>;
+}) {
+  const { package: pkg, need } = await searchParams;
+  const choice = need === "menu" ? "Online menu" : need === "ordering" ? "Booking & ordering" : "";
   const selected = packages.find((p) => p.name === pkg)?.name || "";
   return (
     <div className="wrap contact block">
@@ -18,7 +23,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
           {CONTACT_EMAIL} <Arrow />
         </a>
       </div>
-      <ContactForm key={selected} initial={selected} />
+      <ContactForm key={selected + choice} initial={selected} choice={choice} />
     </div>
   );
 }
