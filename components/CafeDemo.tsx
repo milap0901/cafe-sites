@@ -9,7 +9,7 @@ import { useStudio } from "./StudioState";
 import { sampleName, themeStyle, palettes, themes, type Theme } from "@/data/studio";
 import Dish from "./Dish";
 import FoodArt from "./FoodArt";
-import MenuBuilder, { BuilderLinks } from "./MenuBuilder";
+import MenuBuilder, { BuilderLinks, pizza, gelato } from "./MenuBuilder";
 import { describe, type Recipe, sizes, flavours } from "@/data/custom";
 import "./demo.css";
 
@@ -45,15 +45,34 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
   const count = items.reduce((sum, item) => sum + item.count, 0);
   function saveRecipe(recipe: Recipe) {
     if (!builder) return;
+    // The untouched starter basket is for the guided tour. Preserve any manual edits.
+    if (qty === sample && !custom.length) setQty(products.map(() => 0));
     const index = builder.index;
     setCustom((old) =>
       index === undefined
         ? [...old, { recipe, count: 1 }]
         : old.map((p, i) => (i === index ? { ...p, recipe } : p)),
     );
-    setBuilder(null);
     setGroup("All");
   }
+  function openBuilder(recipe: Recipe) {
+    if (paid) reset();
+    else select(0);
+    setBuilder({ recipe });
+  }
+  function closeBuilder() {
+    setBuilder(null);
+    const url = new URL(location.href);
+    if (standalone && url.searchParams.has("menu")) {
+      url.searchParams.delete("menu");
+      history.replaceState(null, "", url);
+    }
+  }
+  useEffect(() => {
+    if (!standalone) return;
+    const menu = new URLSearchParams(location.search).get("menu");
+    if (menu === "pizza" || menu === "gelato") setBuilder({ recipe: menu === "pizza" ? pizza : gelato });
+  }, [standalone]);
   function adjustRecipe(index: number, delta: number) {
     setCustom((old) =>
       old
@@ -193,6 +212,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
           </button>
         </div>
       </div>
+      {standalone && <BuilderLinks featured open={openBuilder} />}
       <div className="demo-grid">
         <div className="stops" role="group" aria-label="Jump to an example">
           {journey.map((s, i) => (
@@ -295,14 +315,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
                       <b>{titleName}</b>
                       <span>Table 04</span>
                     </div>
-                    <BuilderLinks
-                      open={(r) =>
-                        setBuilder({
-                          recipe:
-                            r.kind === "Gelato" ? { kind: "Gelato", scoops: [0], sauce: 0, extras: [] } : r,
-                        })
-                      }
-                    />
+                    <BuilderLinks open={openBuilder} />
                     {configured.length > 0 && (
                       <div className="custom-lines" aria-label="Custom items">
                         {configured.map((line, i) => (
@@ -526,7 +539,13 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
           <MenuBuilder
             initial={builder.recipe}
             editing={builder.index !== undefined}
-            onClose={() => setBuilder(null)}
+            onClose={closeBuilder}
+            onView={() => {
+              closeBuilder();
+              requestAnimationFrame(() =>
+                stage.current?.querySelector(".custom-lines")?.scrollIntoView({ block: "center" }),
+              );
+            }}
             onSave={saveRecipe}
           />
         )}

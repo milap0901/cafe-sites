@@ -54,8 +54,15 @@ The QR code links to /demo on the current origin. On a phone, use a publicly rea
 
 For a manual check, compare Before and After, switch categories, adjust the basket and send it to the kitchen. Tick all lines to enable the waiter alert. Serve, split the bill and check the owner view matches the order total. Test Reset, Play tour and Stop tour with reduced motion as well.
 
-### Custom pizzas and gelato cups
+### Showing the custom menus to customers
 
-In the redesigned menu, select **Pizza** or **Gelato**. Tap the pizza box to toggle the lid. Choose a size and optional toppings, or add up to three gelato scoops, a sauce and finishing touches. Repeated flavours are allowed. Select a scoop in the list to remove it. **Surprise me** generates a combination, and **Clear** restores a plain pizza or empty cup.
+Open **Live demo** and select either featured menu. The same builders are available in the After menu on Home and Services. Each builder has **Copy link** for a personalised demo with the current name, style and colour. A shared link starts a new basket on the recipient's device. It contains no order, contact or budget information.
 
-Each custom line retains its own recipe. Edit a line to update all copies of that configuration or add another combination separately. The kitchen ticket and itemised bill use the same recipe and price as the menu. Resetting or refreshing clears the sample order. Edit names and prices in `data/custom.ts`. The pizza artwork uses the topping order in that file. Keep its indices aligned with `components/FoodArt.tsx` when changing ingredients.
+| Path | Try it |
+| --- | --- |
+| `/demo?menu=pizza` | Open the box, pick a size and tap or drag toppings onto the base. Tap a selected topping to remove it. Choose **Bake pizza**, then **Add to order** to close the box. |
+| `/demo?menu=gelato` | Choose a cup or waffle cone. Swipe the wheel or use the category tabs. Tap a flavour to add a scoop, up to three. Remove individual scoops using their chips. Add sauce, sprinkles, a wafer, cream or a cherry. |
+
+**Surprise me** generates a combination. **Reset** clears the builder. Use **Make another** for a separate item or **View order** to edit quantities and recipes. The first custom item replaces the untouched sample coffee and cookie. Manual basket changes are retained. Edits affect all copies of the selected recipe. Send an order to the kitchen to see the ingredients and confirm that the receipt and owner totals match.
+
+Change the fictional prices and names in `data/custom.ts`. The two 3 × 3 transparent WebP sheets in `public/photos` use zero-based row-major indices. `ingredients.webp` contains raw and baked bases followed by the seven toppings in data order. `scoops.webp` contains six flavours, a cup, a cone and a cherry. Keep indices in sync with `components/FoodArt.tsx` when replacing the art. The kitchen and order screens reuse the same compositor. Motion respects the browser's reduced-motion preference.

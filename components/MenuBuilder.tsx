@@ -1,42 +1,48 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { describe, sizes, toppings, flavours, extras, sauces, type Recipe } from "@/data/custom";
-import { useStudio } from "./StudioState";
 import { sampleName } from "@/data/studio";
-import FoodArt from "./FoodArt";
+import { useStudio } from "./StudioState";
+import GelatoWheel from "./GelatoWheel";
+import PizzaBox, { type Phase } from "./PizzaBox";
 import "./builder.css";
 
-export const pizza: Recipe = { kind: "Pizza", size: 1, extras: [0, 1] };
-export const gelato: Recipe = { kind: "Gelato", scoops: [0, 1, 2], sauce: 2, extras: [0, 3] };
-const pick = (length: number) => Math.floor(Math.random() * length);
+export const pizza: Recipe = { kind: "Pizza", size: 1, extras: [] };
+export const gelato: Recipe = { kind: "Gelato", vessel: 0, scoops: [], sauce: 0, extras: [] };
+const pick = (n: number) => Math.floor(Math.random() * n);
+const randomExtras = (items: unknown[]) => items.map((_, i) => i).filter(() => Math.random() > 0.45);
 function surprise(kind: Recipe["kind"]): Recipe {
   if (kind === "Pizza")
-    return {
-      kind,
-      size: pick(sizes.length),
-      extras: toppings.map((_, i) => i).filter(() => Math.random() > 0.4),
-    };
+    return { kind, size: pick(sizes.length), extras: [6, ...randomExtras(toppings.slice(0, -1))] };
   return {
     kind,
+    vessel: pick(2),
     scoops: Array.from({ length: 3 }, () => pick(flavours.length)),
     sauce: pick(sauces.length),
-    extras: extras.map((_, i) => i).filter(() => Math.random() > 0.5),
+    extras: randomExtras(extras),
   };
 }
 
-export function BuilderLinks({ open }: { open: (r: Recipe) => void }) {
+export function BuilderLinks({ open, featured = false }: { open: (r: Recipe) => void; featured?: boolean }) {
   return (
-    <div className="build-links">
-      {[pizza, gelato].map((r) => (
+    <div className={featured ? "menu-banners" : "build-links"}>
+      {[pizza, gelato].map((r, i) => (
         <button
           key={r.kind}
           onClick={() => open(r)}
-          aria-label={`Build your own ${r.kind.toLowerCase()}`}
+          aria-label={"Build your own " + r.kind.toLowerCase()}
           aria-haspopup="dialog"
         >
-          <img src={`/photos/${r.kind.toLowerCase()}.webp`} width={140} height={110} loading="lazy" alt="" />
+          <img
+            src={"/photos/" + r.kind.toLowerCase() + ".webp"}
+            width={508}
+            height={508}
+            loading="lazy"
+            alt=""
+          />
           <span>
-            Build your own<strong>{r.kind} ↗</strong>
+            {featured ? (i ? "Swipe to stack scoops" : "Drag, top & bake") : "Build your own"}
+            <strong>{r.kind} ↗</strong>
           </span>
         </button>
       ))}
@@ -44,200 +50,185 @@ export function BuilderLinks({ open }: { open: (r: Recipe) => void }) {
   );
 }
 
-type Props = { initial: Recipe; editing: boolean; onSave: (r: Recipe) => void; onClose: () => void };
-export default function MenuBuilder({ initial, editing, onSave, onClose }: Props) {
+type Props = {
+  initial: Recipe;
+  editing: boolean;
+  onSave: (r: Recipe) => void;
+  onClose: () => void;
+  onView: () => void;
+};
+export default function MenuBuilder({ initial, editing, onSave, onClose, onView }: Props) {
   const { brand } = useStudio();
-  const ref = useRef<HTMLDialogElement>(null);
-  const [recipe, setRecipe] = useState<Recipe>(initial);
-  const [lid, setLid] = useState(false);
-  const isPizza = recipe.kind === "Pizza";
-  const item = describe(recipe);
-  const active = isPizza || recipe.scoops.length > 0;
+  const modal = useRef<HTMLDialogElement>(null);
+  const [recipe, setRecipe] = useState(initial);
+  const [phase, setPhase] = useState<Phase>(editing ? "open" : "closed");
+  const [session, setSession] = useState(0);
+  const [copy, setCopy] = useState<"Copy link" | "Copied!" | "Show link">("Copy link");
+  const [shareUrl, setShareUrl] = useState("");
+  async function copyDemo() {
+    const url = new URL("/demo", location.origin);
+    url.searchParams.set("menu", recipe.kind.toLowerCase());
+    url.hash = new URLSearchParams({
+      preview: brand.name,
+      style: brand.theme,
+      colour: String(brand.palette),
+    }).toString();
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setCopy("Copied!");
+    } catch {
+      setCopy("Show link");
+      setShareUrl(url.href);
+    }
+  }
   useEffect(() => {
-    const dialog = ref.current!;
-    dialog.showModal();
-    return () => dialog.close();
+    if (copy !== "Copied!") return;
+    const timer = setTimeout(() => setCopy("Copy link"), 1800);
+    return () => clearTimeout(timer);
+  }, [copy]);
+  const pie = recipe.kind === "Pizza";
+  const saved = phase === "saved";
+  const baking = phase === "baking";
+  const active = pie || recipe.scoops.length > 0;
+  const item = describe(recipe);
+  useEffect(() => {
+    const node = modal.current!;
+    node.showModal();
+    return () => node.close();
   }, []);
-  function toggle(i: number) {
-    setLid(false);
-    const next = recipe.extras.includes(i) ? recipe.extras.filter((n) => n !== i) : [...recipe.extras, i];
-    setRecipe({ ...recipe, extras: next.sort((a, b) => a - b) });
+  useEffect(() => {
+    if (!baking) return;
+    const timer = setTimeout(
+      () => setPhase("baked"),
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 1650,
+    );
+    return () => clearTimeout(timer);
+  }, [baking]);
+  function change(next: Recipe) {
+    setRecipe(next);
+    setPhase("open");
+  }
+  function submit() {
+    if (pie && phase === "closed") return setPhase("open");
+    if (pie && phase === "open") return setPhase("baking");
+    if (!active || saved || baking) return;
+    onSave(recipe);
+    setPhase("saved");
   }
   return (
     <dialog
-      ref={ref}
+      className={"builder " + (pie ? "pie" : "sundae")}
+      ref={modal}
       aria-labelledby="builder-title"
-      className={`builder ${isPizza ? "pie" : "sundae"}`}
       onCancel={onClose}
       onClick={(e) => {
-        if (e.target === ref.current) onClose();
+        if (e.target === modal.current) onClose();
       }}
     >
       <div className="build-grid">
-        <div className="build-head">
-          <h2 id="builder-title">{isPizza ? "Build your pizza" : "Build your gelato"}</h2>
-          <button className="dismiss" aria-label="Close builder" onClick={onClose}>
-            ×
+        <div className="builder-bar">
+          <button aria-label="Close builder" onClick={onClose} className="back-menu">
+            ←
           </button>
-        </div>
-        <div className="build-visual">
-          {isPizza ? (
-            <button
-              className={`carton ${lid ? "closed" : ""}`}
-              onClick={() => setLid(!lid)}
-              aria-label={lid ? "Open pizza box" : "Close pizza box"}
-            >
-              <div className="size-preview" style={{ scale: [0.75, 0.9, 1][recipe.size] }}>
-                <FoodArt recipe={recipe} compact={false} />
-              </div>
-              <div className="lid">
-                <span>✦</span>
-                <strong style={{ fontSize: brand.name.length > 14 ? "7cqw" : "11cqw" }}>
-                  {sampleName(brand)}
-                </strong>
-                <small>P I Z Z E R I A</small>
-              </div>
-            </button>
-          ) : (
-            <FoodArt recipe={recipe} compact={false} />
-          )}
-          <span className="art-note">
-            {isPizza
-              ? lid
-                ? "Tap to open"
-                : "Tap the pizza to close the box"
-              : active
-                ? `${recipe.scoops.length} of 3 scoops`
-                : "Choose your first scoop"}
-          </span>
-        </div>
-        <div className="build-options">
-          <div className="build-tools">
-            <button
-              onClick={() => {
-                setRecipe(surprise(recipe.kind));
-                setLid(false);
-              }}
-            >
-              <span aria-hidden="true">✦ </span>Surprise me
-            </button>
-            <button
-              onClick={() => {
-                setRecipe(
-                  isPizza
-                    ? { kind: "Pizza", size: 1, extras: [] }
-                    : { kind: "Gelato", scoops: [], sauce: 0, extras: [] },
-                );
-                setLid(false);
-              }}
-            >
-              Clear
-            </button>
+          <b>{sampleName(brand)}</b>
+          <div className="menu-actions">
+            <button onClick={copyDemo}>{copy}</button>
+            {!saved && (
+              <button
+                disabled={baking}
+                onClick={() => {
+                  change(pie ? pizza : gelato);
+                  setSession((n) => n + 1);
+                }}
+              >
+                Reset
+              </button>
+            )}
           </div>
-          {isPizza ? (
-            <>
-              <fieldset>
-                <legend>Margherita size</legend>
-                <div className="choices sizes">
-                  {sizes.map((s, i) => (
-                    <button
-                      key={s.name}
-                      aria-pressed={recipe.size === i}
-                      onClick={() => {
-                        setRecipe({ ...recipe, size: i });
-                        setLid(false);
-                      }}
-                    >
-                      {s.name} <small>₹{s.price}</small>
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend>Choose toppings</legend>
-                <div className="choices toppings">
-                  {toppings.map((t, i) => (
-                    <button key={t.name} aria-pressed={recipe.extras.includes(i)} onClick={() => toggle(i)}>
-                      <i style={{ background: t.color }} />
-                      {t.name}
-                      <small>+₹{t.price}</small>
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-            </>
+          {shareUrl && (
+            <div className="share-url">
+              <input
+                aria-label="Demo link"
+                value={shareUrl}
+                readOnly
+                autoFocus
+                onFocus={(e) => e.currentTarget.select()}
+                onClick={(e) => e.currentTarget.select()}
+              />
+              <button
+                aria-label="Close link"
+                onClick={() => {
+                  setCopy("Copy link");
+                  setShareUrl("");
+                }}
+              >
+                ×
+              </button>
+            </div>
+          )}
+        </div>
+        <div className="build-head">
+          <h2 id="builder-title">
+            {saved
+              ? editing
+                ? "Order updated"
+                : "Added to order"
+              : pie
+                ? "Build your pizza"
+                : "Build your gelato"}
+          </h2>
+          {!saved && (
+            <button disabled={baking} onClick={() => change(surprise(recipe.kind))}>
+              ✦ Surprise me
+            </button>
+          )}
+        </div>
+        <div className="build-stage" inert={saved}>
+          {recipe.kind === "Pizza" ? (
+            <PizzaBox recipe={recipe} phase={phase} setPhase={setPhase} change={change} />
           ) : (
-            <>
-              <fieldset>
-                <legend>Pick up to 3 scoops</legend>
-                <div className="choices flavours">
-                  {flavours.map((f, i) => (
-                    <button
-                      key={f.name}
-                      disabled={recipe.scoops.length === 3}
-                      aria-label={`Add ${f.name} scoop for ₹${f.price}`}
-                      onClick={() => setRecipe({ ...recipe, scoops: [...recipe.scoops, i] })}
-                    >
-                      <i style={{ background: f.color }} />
-                      {f.name} <small>₹{f.price}</small>
-                    </button>
-                  ))}
-                </div>
-                <div className="scoop-list" aria-live="polite">
-                  {recipe.scoops.length === 0 ? (
-                    <small>Tap a flavour to start.</small>
-                  ) : (
-                    recipe.scoops.map((f, i) => (
-                      <button
-                        key={i}
-                        aria-label={`Remove ${flavours[f].name} scoop ${i + 1}`}
-                        onClick={() =>
-                          setRecipe({ ...recipe, scoops: recipe.scoops.filter((_, n) => n !== i) })
-                        }
-                      >
-                        {flavours[f].name} ×
-                      </button>
-                    ))
-                  )}
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend>Sauce</legend>
-                <div className="choices sauces">
-                  {sauces.map((s, i) => (
-                    <button
-                      key={s.name}
-                      aria-pressed={recipe.sauce === i}
-                      onClick={() => setRecipe({ ...recipe, sauce: i })}
-                    >
-                      {s.name}
-                      {i > 0 && <small>+₹{s.price}</small>}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend>Finishing touches</legend>
-                <div className="choices sauces">
-                  {extras.map((e, i) => (
-                    <button key={e.name} aria-pressed={recipe.extras.includes(i)} onClick={() => toggle(i)}>
-                      {e.name}
-                      <small>+₹{e.price}</small>
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-            </>
+            <GelatoWheel key={session} recipe={recipe} change={change} />
           )}
         </div>
         <div className="build-foot">
-          <div role="status">
-            <small>Item total</small>
-            <strong key={item.price}>₹{active ? item.price : 0}</strong>
-          </div>
-          <button className="btn" disabled={!active} onClick={() => onSave(recipe)}>
-            {editing ? "Save changes" : "Add to order"} <span aria-hidden="true">→</span>
-          </button>
+          {saved ? (
+            <div className="saved-order">
+              <span role="status">
+                ✓ {item.name} · ₹{item.price} {editing ? "updated" : "added"}
+              </span>
+              {!editing && (
+                <button
+                  onClick={() => {
+                    change(pie ? pizza : gelato);
+                    setSession((n) => n + 1);
+                  }}
+                >
+                  Make another
+                </button>
+              )}
+              <button className="checkout" onClick={onView}>
+                View order →
+              </button>
+            </div>
+          ) : (
+            <button className="checkout" disabled={!active || baking} onClick={submit}>
+              <span>
+                {pie && phase === "closed"
+                  ? "Open the box"
+                  : baking
+                    ? "Baking…"
+                    : pie && phase === "open"
+                      ? "Bake pizza"
+                      : editing
+                        ? "Save changes"
+                        : "Add to order"}
+              </span>
+              <b aria-live="polite" key={item.price}>
+                ₹{active ? item.price : 0} →
+              </b>
+            </button>
+          )}
+          <small>Interactive demo · No real orders or payments</small>
         </div>
       </div>
     </dialog>

@@ -11,6 +11,11 @@ export const toppings = [
   { name: "Mushroom", price: 40, color: "#bc8a62" },
   { name: "Sweet corn", price: 25, color: "#ffca1f" },
   { name: "Onion", price: 20, color: "#a45c99" },
+  { name: "Mozzarella", price: 35, color: "#fff8e5" },
+];
+export const vessels = [
+  { name: "Cup", price: 0 },
+  { name: "Waffle cone", price: 30 },
 ];
 export const flavours = [
   { name: "Vanilla", price: 80, color: "#ffe2a4" },
@@ -35,17 +40,20 @@ export const extras = [
 
 export type Recipe =
   | { kind: "Pizza"; size: number; extras: number[] }
-  | { kind: "Gelato"; scoops: number[]; sauce: number; extras: number[] };
+  | { kind: "Gelato"; vessel: number; scoops: number[]; sauce: number; extras: number[] };
 
 export function describe(recipe: Recipe) {
   const pizza = recipe.kind === "Pizza";
   const base = pizza
     ? sizes[recipe.size].price
-    : recipe.scoops.reduce((sum, i) => sum + flavours[i].price, 0) + sauces[recipe.sauce].price;
+    : recipe.scoops.reduce((sum, i) => sum + flavours[i].price, 0) +
+      sauces[recipe.sauce].price +
+      vessels[recipe.vessel].price;
   const picked = recipe.extras.map((i) => (pizza ? toppings : extras)[i]);
   const details = pizza
-    ? [sizes[recipe.size].name, "Margherita"]
+    ? [sizes[recipe.size].name, "Tomato base"]
     : [
+        vessels[recipe.vessel].name,
         ...recipe.scoops.map((i) => flavours[i].name),
         ...(recipe.sauce ? [sauces[recipe.sauce].name + " sauce"] : []),
       ];

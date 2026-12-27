@@ -504,10 +504,6 @@ html:has(.wide-sample[open]) {
 .stage .build-links strong {
   font-size: 18px;
 }
-.lid strong {
-  overflow-wrap: anywhere;
-  max-width: 96%;
-}
 .stage .product-list {
   min-height: 0;
 }
