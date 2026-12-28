@@ -126,49 +126,78 @@ export default function Restaurant() {
     });
     const kitchen = document.getElementById("kitchen")!;
     let width = window.innerWidth;
-    let selected: (typeof courses)[number] | undefined;
+    let selected = -1;
+    let anchor: { start: number; distance: number } | undefined;
+    let remainder = 0;
     function syncSection() {
       if (!mast.current) return;
       const top = mast.current.getBoundingClientRect().bottom;
-      if (width !== window.innerWidth) {
-        // Keep the same dish and the same stage of assembly after rotation.
-        width = window.innerWidth;
-        if (selected) {
-          const { track, panel, progress } = selected;
-          const distance = track.offsetHeight - panel.offsetHeight;
-          window.scrollBy({
-            top: track.getBoundingClientRect().top - top + distance * progress,
-            behavior: "instant",
-          });
-        } else kitchen.scrollIntoView({ block: "start", behavior: "instant" });
-      }
-      const mid = (top + window.innerHeight) / 2;
+      const y = window.scrollY;
       const positions = courses.map(({ track, panel }) => {
         const rect = track.getBoundingClientRect();
-        const distance = rect.height - panel.getBoundingClientRect().height;
-        const progress =
-          reduced.matches || distance <= 0 ? 1 : Math.max(0, Math.min(1, (top - rect.top) / distance));
-        return { bottom: rect.bottom, progress };
+        return {
+          start: y + rect.top - top,
+          distance: rect.height - panel.getBoundingClientRect().height,
+          bottom: y + rect.bottom,
+        };
       });
-      const next = courses.find((_, i) => positions[i].bottom > mid);
+
+      // Each earlier dish also changes height when the mobile toolbar moves.
+      // Compensate only for layout movement, retaining any simultaneous swipe.
+      const current = positions[selected];
+      const rotated = width !== window.innerWidth;
+      if (
+        current &&
+        anchor &&
+        (rotated || current.start !== anchor.start || current.distance !== anchor.distance)
+      ) {
+        const progress = courses[selected].progress;
+        // Rotation or a shorter document can make the previous scroll offset invalid.
+        // In that case, restore the dish directly from its last progress.
+        const clamped = y + window.innerHeight >= document.documentElement.scrollHeight - 1;
+        const shift = current.start - anchor.start + progress * (current.distance - anchor.distance);
+        const target =
+          rotated || clamped ? current.start + progress * current.distance : y + remainder + shift;
+        window.scrollTo({ top: target, behavior: "instant" });
+        // Keep subpixel precision over repeated small changes in toolbar height.
+        const rounding = target - window.scrollY;
+        remainder = Math.abs(rounding) < 1 ? rounding : 0;
+      } else if (rotated && selected === courses.length) {
+        kitchen.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+      width = window.innerWidth;
+
+      const scroll = window.scrollY + remainder;
+      const mid = scroll + (top + window.innerHeight) / 2;
+      const visible = positions.findIndex(({ bottom }) => bottom > mid);
+      const next = visible === -1 ? courses.length : visible;
       if (selected !== next) {
         selected = next;
-        setActive(selected?.track.id ?? "kitchen");
+        setActive(courses[selected]?.track.id ?? "kitchen");
       }
       courses.forEach((course, i) => {
-        const { progress } = positions[i];
+        const { start, distance } = positions[i];
+        const progress =
+          reduced.matches || distance <= 0 ? 1 : Math.max(0, Math.min(1, (scroll - start) / distance));
         if (course.progress === progress) return;
         course.progress = progress;
         course.track.style.setProperty("--assembly", String(progress));
         course.track.toggleAttribute("data-complete", progress >= 0.999);
         course.draw(progress);
       });
+      anchor = positions[selected];
     }
     syncSection();
+    const observer = new ResizeObserver(syncSection);
+    for (const { track, panel } of courses) {
+      observer.observe(track);
+      observer.observe(panel);
+    }
     window.addEventListener("scroll", syncSection, { passive: true });
     window.addEventListener("resize", syncSection);
     reduced.addEventListener("change", syncSection);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", syncSection);
       window.removeEventListener("resize", syncSection);
       reduced.removeEventListener("change", syncSection);

@@ -1,4 +1,6 @@
 .restaurant {
+  /* The menu preserves the scroll position relative to the current dish. */
+  overflow-anchor: none;
   --gold: #f7bb7b;
   --cream: #fff1de;
   --rule: #ffe6c930;
