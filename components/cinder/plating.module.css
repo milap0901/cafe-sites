@@ -41,85 +41,23 @@
 .piece {
   filter: drop-shadow(0 1cqw 0.85cqw #170800a8);
 }
-.stage[data-playing="true"] .piece {
-  animation: land 0.8s var(--delay) backwards;
-}
-.stage[data-playing="true"] .stack {
-  animation: settle 2.6s ease-out both;
-}
-.stage[data-playing="true"][data-dish="steak"] .piece:nth-child(2) {
-  animation-name: sear;
-  animation-duration: 1s;
-}
-.stage[data-playing="true"][data-dish="pizza"] .piece:nth-child(2) {
-  animation-name: spin;
-}
-@keyframes land {
-  0% {
-    transform: translate(var(--drift), -100cqw) rotate(var(--twist));
-    opacity: 0;
-    animation-timing-function: ease-in;
+
+/* All positions follow scroll distance. There is no elapsed-time component. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    --spread: clamp(0, (1 - var(--assembly, 1)) * 1.5, 1);
   }
-  18% {
-    opacity: 1;
+  .stack {
+    scale: calc(1 - 0.28 * var(--spread));
   }
-  64% {
-    transform: translateY(1cqw) scale(1.045, 0.92);
-    animation-timing-function: ease-out;
+  .stack > .piece {
+    --offset: clamp(0, (var(--end) - var(--assembly, 1)) * var(--rate), 1);
+    --remaining: calc(var(--offset) * var(--offset) * (3 - 2 * var(--offset)));
+    /* Apply the vertical drop in stage coordinates, before the ingredient rotates. */
+    translate: calc(-50% + var(--drift) * var(--remaining)) calc(-50% + var(--lift) * var(--remaining));
+    transform: rotate(calc(var(--twist) * var(--remaining)));
   }
-  80% {
-    transform: translateY(-1.6cqw) scale(0.99, 1.025);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes sear {
-  0% {
-    transform: translateY(-94cqw) rotate(-22deg);
-    opacity: 0;
-  }
-  32% {
-    transform: translateY(-26cqw) rotate(-9deg);
-    opacity: 1;
-    animation-timing-function: ease-in;
-  }
-  49% {
-    transform: translateY(-23cqw) rotate(-6deg);
-    animation-timing-function: ease-in;
-  }
-  68% {
-    transform: translateY(1cqw) scale(1.04, 0.91);
-  }
-  83% {
-    transform: translateY(-2cqw) rotate(2deg);
-  }
-}
-@keyframes spin {
-  0% {
-    transform: translateY(-73cqw) rotate(-60deg) scale(0.65);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  70% {
-    transform: translateY(1cqw) rotate(2deg) scale(1.02, 0.95);
-  }
-  85% {
-    transform: translateY(-1cqw);
-  }
-}
-@keyframes settle {
-  from {
-    transform: scale(0.92);
-  }
-  68% {
-    transform: scale(1.018);
-  }
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .stage[data-playing="false"] .piece {
-    opacity: 0;
+  .stage[data-dish="burger"] .piece {
+    scale: 1 calc(1 - 0.18 * var(--remaining));
   }
 }

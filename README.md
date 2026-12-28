@@ -69,8 +69,8 @@ Change the fictional prices and names in `data/custom.ts`. The two 3 × 3 transp
 
 ### Animated restaurant website
 
-Open **Try a menu → Animated menu** or **Websites → Animated menu** to show the Cinder sample at `/demo/cinder`. Scroll or choose Burgers, Pizza or Steaks. Each section plays when the dish comes into view. Replay starts that scene again. The still version follows the device’s reduced motion setting. A name entered in the website editor carries through to the masthead.
+Open **Try a menu → Animated menu** or **Websites → Animated menu** to show the Cinder sample at `/demo/cinder`. Scroll or choose Burgers, Pizza or Steaks. Scroll down to assemble each dish, pause anywhere and scroll back up to separate its ingredients. The gold line tracks your progress. Use the category links to jump to the start of a dish. The still version follows the device’s reduced motion setting. A name entered in the website editor carries through to the masthead.
 
 Use `data/cinder.ts` for dish names, prices in rupees, descriptions and steak options. The independent sample bag keeps quantities and steak preferences in memory. Placing a demo order clears it without sending an order or taking payment. **Get this design** opens a draft enquiry for the animated menu.
 
-The separate food layers in `public/photos/stack.webp`, `napoli.webp` and `grill.webp` are arranged by `components/cinder/Plating.tsx`. The burger sheet has two columns and three rows. The pizza and steak sheets each have two columns and two rows. Layer coordinates are percentages and landing delays are milliseconds. The flame and smoke effect in `components/cinder/heat.ts` stops after each scene.
+The separate food layers in `public/photos/stack.webp`, `napoli.webp` and `grill.webp` are arranged by `components/cinder/Plating.tsx`. The burger sheet has two columns and three rows. The pizza and steak sheets each have two columns and two rows. Layer coordinates are percentages. Start and end fractions from 0 to 1 control the movement of each ingredient. The flame and smoke in `components/cinder/heat.ts` use the same scroll position.

@@ -6,6 +6,7 @@ import { specials, type Special } from "@/data/cinder";
 import { rupees } from "@/data/studio";
 import { useStudio } from "@/components/StudioState";
 import { Arrow } from "@/components/Shared";
+import { createHeat } from "@/components/cinder/heat";
 import Plating from "@/components/cinder/Plating";
 import s from "./restaurant.module.css";
 
@@ -46,69 +47,61 @@ function Quantity({
 function Course({ dish, index, add }: { dish: Special; index: number; add: (line: Line) => void }) {
   const [quantity, setQuantity] = useState(1);
   const [option, setOption] = useState<string>(dish.options[1] ?? "");
-  const [replay, setReplay] = useState(0);
   const next = specials[index + 1];
   return (
-    <section className={s.course} id={dish.id} aria-labelledby={dish.id + "-title"}>
-      <div className={s.scene}>
-        <div className={s.food}>
-          <Plating key={replay} dish={dish} />
-        </div>
-        <div className={s.copy}>
-          <div className={s.eyebrow}>
-            0{index + 1} <i /> {dish.category}
+    <section className={s.track} id={dish.id} aria-labelledby={dish.id + "-title"}>
+      <div className={s.course}>
+        <div className={s.scene}>
+          <div className={s.food}>
+            <Plating dish={dish} />
           </div>
-          <h2 id={dish.id + "-title"}>
-            {dish.name} <em>{dish.accent}</em>
-          </h2>
-          <p>{dish.description}</p>
-          {dish.options.length > 0 && (
-            <fieldset className={s.options} aria-label="Steak doneness">
-              {dish.options.map((value) => (
-                <button key={value} aria-pressed={option === value} onClick={() => setOption(value)}>
-                  {value}
-                </button>
-              ))}
-            </fieldset>
-          )}
-          <div className={s.price}>{rupees(dish.price * quantity)}</div>
-          <div className={s.controls}>
-            <Quantity name={dish.category} quantity={quantity} update={setQuantity} />
-            <button
-              className={s.add}
-              onClick={() => {
-                add({ dish, option, quantity });
-                setQuantity(1);
-              }}
-            >
-              Add to order
-              <span className={s.plus} aria-hidden="true">
-                +
-              </span>
-              <strong className={s.inlinePrice}>{rupees(dish.price * quantity)}</strong>
-            </button>
+          <div className={s.copy}>
+            <div className={s.eyebrow}>
+              0{index + 1} <i /> {dish.category}
+            </div>
+            <h2 id={dish.id + "-title"}>
+              {dish.name} <em>{dish.accent}</em>
+            </h2>
+            <p>{dish.description}</p>
+            {dish.options.length > 0 && (
+              <fieldset className={s.options} aria-label="Steak doneness">
+                {dish.options.map((value) => (
+                  <button key={value} aria-pressed={option === value} onClick={() => setOption(value)}>
+                    {value}
+                  </button>
+                ))}
+              </fieldset>
+            )}
+            <div className={s.price}>{rupees(dish.price * quantity)}</div>
+            <div className={s.controls}>
+              <Quantity name={dish.category} quantity={quantity} update={setQuantity} />
+              <button
+                className={s.add}
+                onClick={() => {
+                  add({ dish, option, quantity });
+                  setQuantity(1);
+                }}
+              >
+                Add to order
+                <span className={s.plus} aria-hidden="true">
+                  +
+                </span>
+                <strong className={s.inlinePrice}>{rupees(dish.price * quantity)}</strong>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-      <div className={s.more}>
-        <a href={next ? "#" + next.id : "#kitchen"}>
-          {next ? "Next · " + next.category : "Our kitchen"}
-          <Arrow angle={90} />
-        </a>
-        <button onClick={() => setReplay((i) => i + 1)} aria-label={"Replay " + dish.category + " animation"}>
-          <svg
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            aria-hidden="true"
-          >
-            <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" />
-          </svg>
-          Replay
-        </button>
+        <div className={s.more}>
+          <span className={s.hint}>
+            <Arrow angle={90} />
+            <span>Scroll to build</span>
+            <span>Scroll back up</span>
+          </span>
+          <a href={next ? "#" + next.id : "#kitchen"}>
+            {next ? "Next · " + next.category : "Our kitchen"}
+            <Arrow angle={90} />
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -124,31 +117,61 @@ export default function Restaurant() {
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
   const mast = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const sections = [...specials.map(({ id }) => id), "kitchen"].map((id) => document.getElementById(id)!);
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const courses = specials.map(({ id }) => {
+      const track = document.getElementById(id)!;
+      const panel = track.firstElementChild as HTMLElement;
+      const draw = createHeat(panel.querySelector("canvas")!, id === "steak" ? 0.28 : 0.47);
+      return { track, panel, draw, progress: -1 };
+    });
+    const kitchen = document.getElementById("kitchen")!;
     let width = window.innerWidth;
-    let selected: HTMLElement | undefined;
+    let selected: (typeof courses)[number] | undefined;
     function syncSection() {
       if (!mast.current) return;
-      // A sideways phone can fit a different number of sections at the old scroll offset.
-      // Keep the current dish when the width changes, but let browser toolbars resize freely.
+      const top = mast.current.getBoundingClientRect().bottom;
       if (width !== window.innerWidth) {
+        // Keep the same dish and the same stage of assembly after rotation.
         width = window.innerWidth;
-        selected?.scrollIntoView({ block: "start", behavior: "instant" });
+        if (selected) {
+          const { track, panel, progress } = selected;
+          const distance = track.offsetHeight - panel.offsetHeight;
+          window.scrollBy({
+            top: track.getBoundingClientRect().top - top + distance * progress,
+            behavior: "instant",
+          });
+        } else kitchen.scrollIntoView({ block: "start", behavior: "instant" });
       }
-      const mid = (mast.current.getBoundingClientRect().bottom + window.innerHeight) / 2;
-      const next =
-        sections.find((node) => node.getBoundingClientRect().bottom > mid) ?? sections[sections.length - 1];
+      const mid = (top + window.innerHeight) / 2;
+      const positions = courses.map(({ track, panel }) => {
+        const rect = track.getBoundingClientRect();
+        const distance = rect.height - panel.getBoundingClientRect().height;
+        const progress =
+          reduced.matches || distance <= 0 ? 1 : Math.max(0, Math.min(1, (top - rect.top) / distance));
+        return { bottom: rect.bottom, progress };
+      });
+      const next = courses.find((_, i) => positions[i].bottom > mid);
       if (selected !== next) {
         selected = next;
-        setActive(next.id);
+        setActive(selected?.track.id ?? "kitchen");
       }
+      courses.forEach((course, i) => {
+        const { progress } = positions[i];
+        if (course.progress === progress) return;
+        course.progress = progress;
+        course.track.style.setProperty("--assembly", String(progress));
+        course.track.toggleAttribute("data-complete", progress >= 0.999);
+        course.draw(progress);
+      });
     }
     syncSection();
     window.addEventListener("scroll", syncSection, { passive: true });
     window.addEventListener("resize", syncSection);
+    reduced.addEventListener("change", syncSection);
     return () => {
       window.removeEventListener("scroll", syncSection);
       window.removeEventListener("resize", syncSection);
+      reduced.removeEventListener("change", syncSection);
     };
   }, []);
   function add(line: Line) {

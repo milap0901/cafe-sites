@@ -210,7 +210,7 @@ export default function CafeDemo({ standalone = false }: { standalone?: boolean 
         <div>
           {standalone ? <h1>{title}</h1> : <h2>{title}</h2>}
           <p className="lead">
-            Watch a burger come together or make your own pizza or ice cream. All orders are demos.
+            Scroll to build a burger or make your own pizza or ice cream. All orders are demos.
           </p>
         </div>
       </div>

@@ -1,8 +1,7 @@
-// A short plume of fire, then smoke, on a small canvas behind the plate.
-// Scroll and add-to-order controls never wait for the animation.
-export function heat(canvas: HTMLCanvasElement, delay: number) {
+// Draw a single scroll position. Reusing the noise field makes reverse scrolling exact.
+export function createHeat(canvas: HTMLCanvasElement, start: number) {
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx) return () => {};
   const { width, height } = canvas;
   const pixels = ctx.createImageData(width, height);
   const grid = Float32Array.from({ length: 256 * 256 }, () => Math.random());
@@ -19,18 +18,12 @@ export function heat(canvas: HTMLCanvasElement, delay: number) {
       (grid[(offset + 256) & 65535] * (1 - a) + grid[(offset + 257) & 65535] * a) * b
     );
   };
-  const start = performance.now() + delay;
-  let frame = 0,
-    last = -100;
-  function draw(now: number) {
-    const time = (now - start) / 1000;
-    if (time >= 2.85) {
-      ctx!.clearRect(0, 0, width, height);
+  return (progress: number) => {
+    const time = ((progress - start) / (1 - start)) * 2.85;
+    if (progress <= start || progress >= 1) {
+      ctx.clearRect(0, 0, width, height);
       return;
     }
-    frame = requestAnimationFrame(draw);
-    if (time < 0 || now - last < 32) return;
-    last = now;
     const intensity = Math.min(1, time * 3.5, Math.max(0, 1.82 - time * 1.2));
     const smoke = Math.min(1, time * 1.2, 2.85 - time);
     let k = 0;
@@ -52,8 +45,6 @@ export function heat(canvas: HTMLCanvasElement, delay: number) {
         pixels.data[k++] = (flame * 4 + mist * 0.62) * 255 * Math.min(1, (1 - y) * 6, y * 8);
       }
     }
-    ctx!.putImageData(pixels, 0, 0);
-  }
-  frame = requestAnimationFrame(draw);
-  return () => cancelAnimationFrame(frame);
+    ctx.putImageData(pixels, 0, 0);
+  };
 }
