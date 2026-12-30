@@ -1,0 +1,96 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 32px);
+  margin-bottom: clamp(16px, 1.8vw, 32px);
+}
+.card {
+  --reveal: 1;
+  --progress: var(--reveal);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(#90d9ff, #e6f8ff 57%, #fff4dc);
+  color: #133863;
+  border-radius: clamp(15px, 2vw, 30px);
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  perspective: 1000px;
+}
+.card[data-menu="storybook"] {
+  background-color: #ad3929;
+  background-image:
+    linear-gradient(transparent 30%, #7c1e12 95%), linear-gradient(90deg, #fdca9026 50%, transparent 50%),
+    linear-gradient(#fdca9026 50%, transparent 50%);
+  background-size:
+    auto,
+    8% 8%,
+    8% 8%;
+  color: #fff3d6;
+}
+.art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 60cqw;
+  pointer-events: none;
+  transition: scale 0.38s;
+}
+.card[data-menu="storybook"] .art {
+  --progress: 0;
+  width: 79%;
+  font-size: 1.2cqw;
+  transform: rotateY(calc(32deg * (1 - var(--reveal)))) rotate(calc(-14deg + 11deg * var(--reveal)))
+    translateY(calc(19% * (1 - var(--reveal))));
+}
+.card[data-menu="sundae"] .art {
+  width: 54%;
+  padding-top: 4cqw;
+}
+.card:hover .art,
+.card:focus-visible .art {
+  scale: 1.05;
+}
+.copy {
+  position: relative;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 1.5cqw;
+  padding: 1cqw 2cqw 6cqw;
+  font-size: clamp(14px, 3.2cqw, 21px);
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+.copy strong {
+  font-size: 9cqw;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  margin-top: 2cqw;
+  background: #133863;
+  color: #fff;
+  border-radius: 50px;
+  padding: 0.78em 1.45em;
+  font-size: clamp(14px, 3cqw, 20px);
+  font-weight: 730;
+}
+.card[data-menu="storybook"] .cta {
+  background: #ffdf87;
+  color: #672110;
+}
+.cta svg {
+  width: 1em;
+  height: 1em;
+}
+@container (max-width:680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

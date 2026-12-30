@@ -1,5 +1,6 @@
 import ContactForm from "@/components/ContactForm";
 import { Intro, Arrow } from "@/components/Shared";
+import { menus } from "@/data/stories";
 import { pages, WHATSAPP_NUMBER, CONTACT_EMAIL } from "@/data/site";
 import { introductions, packages } from "@/data/content";
 export const metadata = pages.contact;
@@ -25,7 +26,9 @@ export default async function Contact({
       </div>
       <ContactForm
         key={selected + choice + from}
-        animated={from === "cinder"}
+        animated={
+          from === "cinder" ? "Cinder" : from === "storybook" || from === "sundae" ? menus[from].name : ""
+        }
         includePlan={from === "planner"}
         initial={selected}
         choice={choice}

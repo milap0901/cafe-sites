@@ -24,7 +24,7 @@ export const pages = {
   },
   demo: {
     title: "Try an animated menu or build your own dish",
-    description: "See a burger come together, design your own pizza or ice cream, and try a sample order.",
+    description: "Turn a pop-up menu, build a sundae as you scroll, design a pizza and try a sample order.",
   },
   services: {
     title: "Services & packages",

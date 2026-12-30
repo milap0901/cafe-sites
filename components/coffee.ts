@@ -254,7 +254,7 @@ export function mount(canvas: HTMLCanvasElement, mug: HTMLImageElement, onLost: 
     const t = motion.matches ? 0 : time;
     spin = motion.matches ? goal : T.MathUtils.damp(spin, goal, 11, dt);
     const rect = container.getBoundingClientRect();
-    const progress = motion.matches ? 0 : T.MathUtils.smoothstep(-rect.top / rect.height, 0, 0.75);
+    const progress = motion.matches ? 0 : T.MathUtils.smoothstep(-rect.top / rect.height, -0.03, 0.75);
     const lift = motion.matches ? 0 : Math.min(1, Math.abs(goal - spin) * 0.38);
     tiltX = T.MathUtils.damp(tiltX, motion.matches ? 0 : hoverX, 6, dt);
     tiltY = T.MathUtils.damp(tiltY, motion.matches ? 0 : hoverY, 6, dt);
@@ -267,18 +267,25 @@ export function mount(canvas: HTMLCanvasElement, mug: HTMLImageElement, onLost: 
       -0.235 + 0.04 * Math.sin(0.84 * t),
       "ZXY",
     );
+    // Sweep the beans around the front and back of the cup as it opens.
+    const orbit = Math.sin(progress * Math.PI);
     beans.forEach(({ bean, x, y, z, ry }, i) => {
       const angle = progress * 0.63 + lift * 0.17;
       const depth = ((i % 3) + 1) * 0.065;
+      const phase = progress * Math.PI * 1.42 + (i * Math.PI) / 3;
+      const offsetX = x * Math.cos(angle) - y * Math.sin(angle);
+      const offsetY = x * Math.sin(angle) + y * Math.cos(angle);
       bean.position.set(
-        x * Math.cos(angle) - y * Math.sin(angle) + 0.041 * Math.sin(i + t) - depth * tiltX,
-        x * Math.sin(angle) + y * Math.cos(angle) + 0.09 * Math.sin(t * 1.22 + i * 1.45) - depth * tiltY,
-        0,
+        T.MathUtils.lerp(offsetX, 2.04 * Math.cos(phase), orbit) + 0.041 * Math.sin(i + t) - depth * tiltX,
+        T.MathUtils.lerp(offsetY, 0.68 * Math.sin(phase) + ((i % 3) - 1) * 0.42, orbit) +
+          0.09 * Math.sin(t * 1.22 + i * 1.45) -
+          depth * tiltY,
+        1.85 * Math.sin(phase) * orbit,
       );
       bean.rotation.set(
         0.31 * Math.sin(t + i),
         ry + 0.33 * Math.sin(i + t * 0.69),
-        z + 0.21 * Math.sin(i + t * 0.8),
+        z + 0.21 * Math.sin(i + t * 0.8) + progress * Math.PI * (i % 2 ? 1 : -1),
       );
     });
     renderer.render(scene, camera);

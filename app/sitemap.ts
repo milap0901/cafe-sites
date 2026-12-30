@@ -9,6 +9,8 @@ const PAGES = [
   "/about",
   "/demo",
   "/demo/cinder",
+  "/demo/storybook",
+  "/demo/sundae",
   "/contact",
   ...projects.map((p) => `/work/${p.slug}`),
 ];

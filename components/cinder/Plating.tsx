@@ -51,7 +51,15 @@ const layers: Record<Special["id"], Layer[]> = {
   ],
 };
 
-export default function Plating({ dish, preview = false }: { dish: Special; preview?: boolean }) {
+export default function Plating({
+  dish,
+  preview = false,
+  heat = true,
+}: {
+  dish: Special;
+  preview?: boolean;
+  heat?: boolean;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const src = "/photos/" + dish.sheet + ".webp";
 
@@ -80,7 +88,7 @@ export default function Plating({ dish, preview = false }: { dish: Special; prev
   const rows = dish.id === "burger" ? 3 : 2;
   return (
     <span ref={ref} className={styles.stage} data-dish={dish.id} aria-hidden="true">
-      {!preview && <canvas className={styles.heat} width={208} height={156} />}
+      {!preview && heat && <canvas className={styles.heat} width={208} height={156} />}
       <span className={styles.stack}>
         {layers[dish.id].map(
           ([cell, x, y, w, h, start, end = 1, lift = 0, drift = 0, twist = 0, angle = 0], i) => (

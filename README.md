@@ -56,7 +56,14 @@ For a manual check, compare Paper menu and Menu, switch categories, adjust the b
 
 ### Showing the custom menus to customers
 
-Choose **Try a menu** on Home or open **Menu demos**. Tap Pizza or Ice cream to start. Each builder has **Copy link** for a personalised demo with the current name, style and colour. A shared link starts a new basket on the recipient's device. It contains no order, contact or budget information.
+Choose **Try a menu** on Home or open **Menu demos**. Both feature cards animate as they enter the viewport.
+
+- **Pop-up menu** at `/demo/storybook` turns between three courses. Tap the dish to lift a pizza slice, separate the burger or add sprinkles.
+- **Sundae shop** at `/demo/sundae` stacks scoops, wafers, sprinkles and a cherry. Try all three flavours at any point in the build.
+
+Both examples follow scroll position in both directions. Test the arrows with reduced motion enabled, rotate a phone halfway through, and check **Get this design** opens the right enquiry. Each sample bag is local to its page. Change the names, prices, descriptions and scoop indices in `data/stories.ts`. Keep the three courses in the order used by `components/stories/Book.tsx`.
+
+For the custom builders, tap Pizza or Ice cream to start. Each builder has **Copy link** for a personalised demo with the current name, style and colour. A shared link starts a new basket on the recipient's device. It contains no order, contact or budget information.
 
 | Path | Try it |
 | --- | --- |
